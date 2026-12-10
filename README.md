@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UNIQUE FITNESS – אתר מכירות
 
-## Getting Started
+Next.js 16 · TypeScript · Tailwind 4 · PostgreSQL. מותאם מובייל, RTL, נגישות ו-SEO.
 
-First, run the development server:
+## מבנה המשפך (עמוד הבית)
+Hero (בחירת מתחם) → בעיה → השיטה → למה יוניק + מיתוסים → שמעון וגלית → הוכחות חברתיות → שאלון התאמה → מסלולים → FAQ → CTA סופי.
+בכל עמוד: כפתור וואטסאפ צף + פס הצטרפות דביק במובייל. קישור ממודעה יכול לכפות מתחם: `/?a=women`.
 
+## איפה משנים תוכן
+| מה | קובץ |
+|---|---|
+| מחירים, מסלולים, הנחת אתר (10%), עיגול | `src/content/plans.ts` |
+| טקסטים שיווקיים, יתרונות, מיתוסים, FAQ | `src/content/copy.ts` |
+| המלצות מתאמנים (אמיתיות, באישור) | `src/content/testimonials.ts` |
+| תמונות / סרטונים | `public/media/` + `src/content/media.ts` |
+| כתובת וערוצי תקשורת | `.env` (ראו `.env.example`) |
+| לוגו | `src/components/ui/Logo.tsx` (להחליף בקובץ המקורי) |
+| צבעי מותג | `src/app/globals.css` (`@theme`) |
+
+## רכישה
+1. `/join?plan=<id>` – טופס (ולידציה, honeypot, rate-limit, מפתח idempotency נגד כפילויות).
+2. `POST /api/checkout` – מחיר מחושב בשרת בלבד → הזמנה ב-DB → עמוד תשלום אצל ספק הסליקה.
+3. `POST /api/payments/webhook` – אישור תשלום רק מהספק (חתימה). מעבר ל-paid פעם אחת → מייל/וואטסאפ + המרות שרת (Meta CAPI, GA4 MP).
+4. `/join/success` – מציג הצלחה רק להזמנה ששולמה. Pixel עם eventID=מזהה הזמנה (dedupe מול CAPI).
+
+**כל עוד אין DB + ספק סליקה מוגדרים**: הטופס מעביר את הלקוח לוואטסאפ עם כל הפרטים והמחיר (לא מוצגת סליקה שאינה פעילה).
+
+### חיבור ספק סליקה
+לממש `PaymentProvider` (`src/lib/payments/types.ts`) בקובץ חדש, לרשום ב-`src/lib/payments/index.ts`, ולהגדיר `PAYMENT_PROVIDER`.
+
+## מדידה
+אירועים: `cta_click`, `select_audience`, `view_plans`, `select_plan`, `quiz_start/answer/complete`, `begin_checkout`, `checkout_form_start`, `add_payment_info`, `checkout_abandon`, `lead_submit`, `whatsapp_click`, `purchase` (שרת).
+UTM / fbclid / gclid נשמרים מהכניסה ונכתבים להזמנה. Consent Mode v2 + באנר עוגיות.
+
+## ניהול
+`/admin` (Basic Auth: `ADMIN_USER` / `ADMIN_PASSWORD`) – רכישות, הכנסות, עסקאות שלא הושלמו, מקור לכל רכישה.
+
+## הרצה
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # למלא ערכים
+psql "$DATABASE_URL" -f db/schema.sql
+npm install && npm run dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+פריסה מומלצת: Vercel + Neon Postgres.
