@@ -9,7 +9,7 @@ export function MediaSlot({ item, className = "", priority = false, label }: { i
     );
   }
   if (item?.kind === "image") {
-    return <Image src={item.src} alt={item.alt} fill priority={priority} sizes="(max-width:768px) 100vw, 50vw" className={`object-cover ${className}`} />;
+    return <Image src={item.src} alt={item.alt} fill priority={priority} sizes="(max-width:768px) 100vw, 60vw" quality={80} className={`object-cover ${className}`} style={{ objectPosition: item.position }} />;
   }
   return (
     <div className={`relative h-full w-full overflow-hidden bg-coal ${className}`} role="img" aria-label={label}>

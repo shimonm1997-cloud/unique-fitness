@@ -17,7 +17,8 @@ export default function Privacy() {
       <h2>כלי מדידה ופרסום</h2>
       <p>האתר עשוי להשתמש ב-Google Analytics, Google Ads ו-Meta Pixel, בכפוף להסכמתך.</p>
       <h2>יצירת קשר בנושא פרטיות</h2>
-      <p>TODO: פרטי איש קשר, תקופת שמירת מידע וזכויות עיון ותיקון.</p>
+      <p>לפניות בנושא פרטיות: uniquefitness26@gmail.com · 050-7433550.</p>
+      <p>TODO: תקופת שמירת מידע וזכויות עיון ותיקון – לבדיקת עורך דין.</p>
     </LegalPage>
   );
 }

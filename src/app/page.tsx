@@ -4,6 +4,7 @@ import { Problems } from "@/components/sections/Problems";
 import { Method } from "@/components/sections/Method";
 import { Why } from "@/components/sections/Why";
 import { About } from "@/components/sections/About";
+import { Gallery } from "@/components/sections/Gallery";
 import { SocialProof } from "@/components/sections/SocialProof";
 import { Quiz } from "@/components/sections/Quiz";
 import { Plans } from "@/components/sections/Plans";
@@ -26,6 +27,7 @@ export default async function Home() {
         <Problems />
         <Method />
         <Why />
+        <Gallery />
         <About />
         <SocialProof rating={rating} />
         <Quiz />

@@ -13,9 +13,9 @@ export function Hero({ rating }: { rating: GoogleRating | null }) {
   const c = audienceCopy[audience].hero;
   return (
     <section className="grain relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-28 md:items-center md:pb-0">
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 md:right-auto md:w-[55%]">
         <MediaSlot item={audience === "men" ? media.heroMen : media.heroWomen} priority label={`Hero – ${audienceCopy[audience].label}`} />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20 md:bg-gradient-to-l md:from-ink/95 md:via-ink/70 md:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/25 md:bg-gradient-to-l md:from-ink md:via-ink/30 md:to-transparent" />
       </div>
       <div className="relative mx-auto w-full max-w-7xl px-5">
         <div className="max-w-2xl" key={audience}>

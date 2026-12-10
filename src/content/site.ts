@@ -19,8 +19,8 @@ export const site = {
     /** מספר וואטסאפ בפורמט בינלאומי ללא +, למשל 9725XXXXXXXX */
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972507433550",
     /** טלפון לחיוג, למשל 05X-XXXXXXX */
-    phone: process.env.NEXT_PUBLIC_PHONE || null,
-    email: process.env.NEXT_PUBLIC_EMAIL || null,
+    phone: process.env.NEXT_PUBLIC_PHONE || "050-7433550",
+    email: process.env.NEXT_PUBLIC_EMAIL || "uniquefitness26@gmail.com",
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/unique_fitness_il/",
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/share/1JsiAFDB7V/",
     googleReviews: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL || null,
