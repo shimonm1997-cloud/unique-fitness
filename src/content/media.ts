@@ -7,11 +7,11 @@ export type MediaItem = { src: string; poster?: string; alt: string; kind: "imag
 
 export const media: Record<string, MediaItem> = {
   // צילומי תדמית מהמתחם (תיקיית "מיתוג אפליקציה יוניק" בדרייב)
-  heroMen: { kind: "image", src: "/media/studio-35.webp", alt: "מתאמן במתחם יוניק מחזיק צלחות משקל", position: "50% 25%" },
+  heroMen: { kind: "image", src: "/media/studio-35.webp", alt: "שמעון מיארה במתחם יוניק מחזיק צלחות משקל", position: "50% 25%" },
   heroWomen: null, // TODO: צילום ממתחם הנשים
-  method: { kind: "image", src: "/media/studio-39.webp", alt: "אימון כוח עם משקולות יד במתחם", position: "50% 30%" },
-  aboutShimon: null, // TODO: לאשר איזה צילום הוא של שמעון
-  aboutGalit: null,
+  method: { kind: "image", src: "/media/studio-39.webp", alt: "שמעון מיארה באימון כוח עם משקולות יד", position: "50% 30%" },
+  aboutShimon: { kind: "image", src: "/media/studio-48.webp", alt: "שמעון מיארה, מאמן ומייסד יוניק, באימון כבלים", position: "50% 24%" },
+  aboutGalit: null, // TODO: צילום של גלית
   spaceMen: null,
   spaceWomen: null,
 };
