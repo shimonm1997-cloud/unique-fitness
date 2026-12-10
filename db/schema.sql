@@ -7,6 +7,7 @@ create table if not exists orders (
   plan_name        text not null,
   billing          text not null,
   amount_ils       numeric(10,2) not null,         -- סכום לחיוב מיידי, מחושב בשרת בלבד
+  installments     int not null default 1,         -- מקסימום תשלומים בכרטיס אשראי (מנויי התמדה)
   monthly_ils      numeric(10,2) not null,
   store_monthly_ils numeric(10,2) not null,
   full_name        text not null,
@@ -32,4 +33,15 @@ create table if not exists order_events (
   type        text not null,                       -- created / redirect / webhook / paid / failed / notify ...
   payload     jsonb,
   created_at  timestamptz not null default now()
+);
+
+-- מיגרציה למסד קיים:
+alter table orders add column if not exists installments int not null default 1;
+
+-- קליקים ליציאה לחנות Arbox (כש-plan.checkoutUrl מוגדר)
+create table if not exists checkout_clicks (
+  id         bigserial primary key,
+  plan_id    text not null,
+  utm        jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
 );

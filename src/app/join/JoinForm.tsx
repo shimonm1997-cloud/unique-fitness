@@ -33,7 +33,7 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
   const plan = getPlan(planId)!;
 
   useEffect(() => {
-    track("begin_checkout", { plan: planId, value: opt.price.siteMonthly, currency: "ILS" });
+    track("begin_checkout", { plan: planId, value: opt.price.chargeNow, currency: "ILS" });
     // מעקב נטישה: יצא מהעמוד אחרי שהתחיל למלא ולא שלח
     const onHide = () => {
       if (document.visibilityState === "hidden" && started.current && !submitted.current) track("checkout_abandon", { plan: planId });
@@ -62,7 +62,7 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
     };
     setStatus("sending"); setError(null); setFieldErrors({});
     submitted.current = true;
-    track("add_payment_info", { plan: planId, value: opt.price.siteMonthly, currency: "ILS" });
+    track("add_payment_info", { plan: planId, value: opt.price.chargeNow, currency: "ILS" });
     try {
       const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const d = await r.json();
@@ -71,7 +71,7 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
       if (d.mode === "paid" && d.orderId) { router.push(`/join/success?order=${d.orderId}`); return; }
       // סליקה עוד לא מחוברת → המשך בוואטסאפ עם כל הפרטים
       track("lead_submit", { plan: planId, mode: "manual" });
-      setManualText(`היי, אני רוצה להצטרף ל-UNIQUE 🙌\nמסלול: ${opt.name}\nמחיר אתר: ${formatILS(opt.price.siteMonthly)}${opt.billing === "one-time" ? "" : " לחודש"}\nשם: ${payload.fullName}\nטלפון: ${payload.phone}\nמייל: ${payload.email}\nמתחם: ${audience === "men" ? "גברים" : "נשים"}`);
+      setManualText(`היי, אני רוצה להצטרף ל-UNIQUE 🙌\nמסלול: ${opt.name}\nמחיר אתר: ${formatILS(opt.price.chargeNow)}${opt.billing === "monthly" ? " לחודש" : opt.billing === "commitment" ? ` (עד ${opt.price.installments} תשלומים)` : ""}\nשם: ${payload.fullName}\nטלפון: ${payload.phone}\nמייל: ${payload.email}\nמתחם: ${audience === "men" ? "גברים" : "נשים"}`);
       setStatus("manual");
     } catch {
       setStatus("error"); setError("אין חיבור. בדקו את האינטרנט ונסו שוב."); submitted.current = false;
@@ -83,7 +83,7 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
     return (
       <div className="mx-auto max-w-xl rounded-3xl border border-gold/40 bg-coal p-8 text-center">
         <h1 className="text-3xl font-black">כמעט שם!</h1>
-        <p className="mt-3 text-bone/80">התשלום המקוון באתר עדיין לא פעיל. שלחו לנו את הפרטים בוואטסאפ ונשלים את ההצטרפות במחיר האתר – <b className="text-gold-hi">{formatILS(opt.price.siteMonthly)}</b>.</p>
+        <p className="mt-3 text-bone/80">התשלום המקוון באתר עדיין לא פעיל. שלחו לנו את הפרטים בוואטסאפ ונשלים את ההצטרפות במחיר האתר – <b className="text-gold-hi">{formatILS(opt.price.chargeNow)}</b>.</p>
         {wa ? (
           <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex h-14 items-center justify-center rounded-full bg-[#25D366] px-8 text-lg font-bold text-white">שליחת הפרטים בוואטסאפ</a>
         ) : (
@@ -145,7 +145,7 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
         {error && <p role="alert" className="mt-5 rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm">{error}</p>}
 
         <button type="submit" disabled={status === "sending"} className="mt-7 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-gold-grad text-lg font-bold text-ink transition disabled:opacity-60">
-          {status === "sending" ? "מעבירים לתשלום…" : <>למעבר לתשלום מאובטח · {formatILS(opt.price.siteMonthly)}</>}
+          {status === "sending" ? "מעבירים לתשלום…" : <>למעבר לתשלום מאובטח · {formatILS(opt.price.chargeNow)}</>}
         </button>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-mute"><Icon name="shield" className="size-4 text-gold" />התשלום מתבצע בעמוד מאובטח של חברת הסליקה. פרטי האשראי לא נשמרים אצלנו.</p>
       </form>
@@ -162,8 +162,9 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
         <dl className="mt-6 space-y-2 border-t border-white/8 pt-5 text-sm">
           {opt.price.hasDiscount && <div className="flex justify-between"><dt className="text-mute">מחיר במקום</dt><dd><s>{formatILS(opt.price.storeMonthly)}</s></dd></div>}
           <div className="flex justify-between text-base font-bold"><dt>מחיר באתר{opt.billing === "one-time" ? "" : " לחודש"}</dt><dd className="text-gold-hi">{formatILS(opt.price.siteMonthly)}</dd></div>
-          {opt.billing === "commitment" && <div className="flex justify-between"><dt className="text-mute">התחייבות</dt><dd>{opt.months} חודשים · סה״כ {formatILS(opt.price.siteTotal)}</dd></div>}
-          {opt.price.hasDiscount && <div className="flex justify-between text-gold-hi"><dt>החיסכון שלך</dt><dd>{formatILS(opt.billing === "commitment" ? opt.price.totalSaving : opt.price.monthlySaving)}{opt.billing === "commitment" ? "" : " בחודש"} ({opt.price.savingPercent}%)</dd></div>}
+          {opt.billing === "commitment" && <div className="flex justify-between"><dt className="text-mute">תשלום מראש ל-{opt.months} חודשים</dt><dd className="font-bold">{formatILS(opt.price.siteTotal)}</dd></div>}
+          {opt.billing === "commitment" && opt.price.installments > 1 && <div className="flex justify-between"><dt className="text-mute">פריסה</dt><dd>עד {opt.price.installments} תשלומים</dd></div>}
+          {opt.price.hasDiscount && <div className="flex justify-between text-gold-hi"><dt>החיסכון שלך</dt><dd>{formatILS(opt.billing === "commitment" ? opt.price.totalSaving : opt.price.monthlySaving)}{opt.billing === "monthly" ? " בחודש" : ""} ({opt.price.savingPercent}%)</dd></div>}
         </dl>
         {opt.billing === "monthly" && <p className="mt-4 text-xs text-mute">חודש בחודשו. בביטול יחויב גם החודש העוקב.</p>}
         {opt.billing === "one-time" && <p className="mt-4 text-xs text-mute">ללא התחייבות.</p>}

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { quizQuestions, recommend, type QuizAnswers } from "@/lib/quiz";
 import { getPlan } from "@/content/plans";
-import { formatILS, priceFor } from "@/lib/pricing";
+import { buyHref, formatILS, priceFor } from "@/lib/pricing";
 import { track } from "@/lib/analytics";
 import { useAudience } from "../AudienceProvider";
 import type { Audience } from "@/content/copy";
@@ -69,12 +69,12 @@ export function Quiz() {
               <h3 className="mt-3 text-3xl font-black md:text-4xl">{plan.name}</h3>
               <p className="mx-auto mt-4 max-w-lg text-bone/80">{rec.reason}</p>
               <p className="mt-5 text-lg">
-                באתר: <b className="text-gold-hi">{formatILS(priceFor(plan).siteMonthly)}</b>{plan.billing !== "one-time" && " לחודש"}
+                באתר: <b className="text-gold-hi">{formatILS(priceFor(plan).siteMonthly)}</b>{plan.billing !== "one-time" && " לחודש"}{plan.billing === "commitment" && ` · ${formatILS(priceFor(plan).siteTotal)} מראש בתשלומים`}
                 {priceFor(plan).hasDiscount && <span className="text-mute"> (במקום <s>{formatILS(plan.storeMonthly)}</s>)</span>}
               </p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <Button href={`/join?plan=${plan.id}`} size="lg" cta={`quiz_buy_${plan.id}`}>להצטרפות ל{plan.shortName}</Button>
-                {alt && <Button href={`/join?plan=${alt.id}`} size="lg" variant="ghost" cta={`quiz_alt_${alt.id}`}>או: {alt.name}</Button>}
+                <Button href={buyHref(plan)} size="lg" cta={`quiz_buy_${plan.id}`}>להצטרפות ל{plan.shortName}</Button>
+                {alt && <Button href={buyHref(alt)} size="lg" variant="ghost" cta={`quiz_alt_${alt.id}`}>או: {alt.name}</Button>}
               </div>
               <button onClick={() => { setStep(0); setAnswers({}); }} className="mt-6 text-sm text-mute hover:text-bone">להתחיל מחדש</button>
             </div>

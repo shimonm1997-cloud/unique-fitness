@@ -31,12 +31,13 @@ export async function POST(req: NextRequest) {
   const plan = getPlan(input.planId);
   if (!plan || !plan.purchasable) return NextResponse.json({ error: "המסלול לא נמצא" }, { status: 404 });
   const price = priceFor(plan);
-  // TODO(business): מנויי התחייבות – ממתין להחלטה אם החיוב חודשי (הוראת קבע) או מראש בתשלומים. כרגע: חיוב ראשון = חודש אחד.
-  const amount = price.siteMonthly;
+  // מנויי התמדה: תשלום מראש על כל התקופה, בתשלומים בכרטיס אשראי (החלטת העסק). אחרת: חודש אחד / חד־פעמי.
+  const amount = price.chargeNow;
+  const installments = price.installments;
 
   const provider = getPaymentProvider();
   if (!ordersEnabled() || !provider) {
-    return NextResponse.json({ ok: true, mode: "manual", amount, planName: plan.name });
+    return NextResponse.json({ ok: true, mode: "manual", amount, installments, planName: plan.name });
   }
 
   const utm = {
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
     const { order, existed } = await createOrGetOrder({
       idempotencyKey: input.idempotencyKey,
       planId: plan.id, planName: plan.name, billing: plan.billing,
-      amount, monthly: price.siteMonthly, storeMonthly: price.storeMonthly,
+      amount, installments, monthly: price.siteMonthly, storeMonthly: price.storeMonthly,
       fullName: input.fullName, phone: input.phone, email: input.email, audience: input.audience,
       marketingOptIn: input.marketingOptIn, utm, status: "pending",
     });

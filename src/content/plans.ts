@@ -7,15 +7,15 @@
 export const ONLINE_DISCOUNT = 0.1;
 
 /**
- * עיגול מחיר האתר כלפי מטה לשקל שלם (365 → 328.5 → 328).
- * ממתין לאישור סופי; כשהוא true החיסכון תמיד ≥ 10%, כך שההצהרה "10% הנחה" נשארת נכונה.
+ * עיגול מחיר האתר כלפי מטה לשקל שלם (365 → 328.5 → 328). אושר על ידי העסק.
+ * החיסכון תמיד ≥ 10%, כך שההצהרה "10% הנחה" נשארת נכונה.
  */
 export const ROUND_DOWN_TO_SHEKEL = true;
 
 export type BillingType =
   /** חיוב חודשי מתחדש, ללא התחייבות. ביטול: יחויב גם החודש העוקב. */
   | "monthly"
-  /** מנוי בהתחייבות לתקופה (חודשים). */
+  /** מנוי לתקופה, תשלום מראש בתשלומים בכרטיס אשראי. */
   | "commitment"
   /** תשלום חד־פעמי (חודש היכרות). */
   | "one-time";
@@ -36,8 +36,17 @@ export type Plan = {
   billing: BillingType;
   /** משך התחייבות בחודשים (commitment בלבד). */
   commitmentMonths?: number;
-  /** האם הנחת האתר חלה על מסלול זה. */
+  /** האם הנחת האתר (10%) חלה על מסלול זה. */
   onlineDiscount: boolean;
+  /** מחיר אתר קבוע (גובר על חישוב ההנחה). */
+  siteFixedPrice?: number;
+  /** מספר תשלומים מקסימלי בכרטיס אשראי (commitment). */
+  maxInstallments?: number;
+  /**
+   * קישור רכישה חיצוני (פריט בחנות Arbox). אם מוגדר — כפתור הרכישה מוביל אליו דרך /go/<id>.
+   * TODO(arbox): להדביק קישורי פריטים מהחנות ב-Arbox, במחירי האתר.
+   */
+  checkoutUrl?: string;
   features: string[];
   /** סימון "הכי משתלם" וכדומה — רק על בסיס נתוני המחירון. */
   badge?: string;
@@ -53,10 +62,11 @@ export const plans: Plan[] = [
     shortName: "חודש היכרות",
     tagline: "חודש שלם, עד 3 אימונים בשבוע, בלי התחייבות.",
     sessionsPerWeek: 3,
-    storeMonthly: 299,
+    // החלטת העסק: מחיר במקום 400 ₪, מחיר אתר 299 ₪ (ללא 10% נוספים).
+    storeMonthly: 400,
     billing: "one-time",
-    // ממתין לאישור: האם 10% חלים גם על חודש ההיכרות. עד אז — 299 ₪ באתר.
     onlineDiscount: false,
+    siteFixedPrice: 299,
     features: [
       "עד 3 אימונים בשבוע",
       "אימונים בהדרכה מלאה",
@@ -130,6 +140,8 @@ export const plans: Plan[] = [
     billing: "commitment",
     commitmentMonths: 6,
     onlineDiscount: true,
+    // TODO(business): לאשר מספר תשלומים מקסימלי
+    maxInstallments: 6,
     features: [
       "3 אימונים בשבוע",
       "אימונים בהדרכה מלאה",
@@ -149,6 +161,8 @@ export const plans: Plan[] = [
     billing: "commitment",
     commitmentMonths: 12,
     onlineDiscount: true,
+    // TODO(business): לאשר מספר תשלומים מקסימלי
+    maxInstallments: 12,
     badge: "הכי משתלם",
     features: [
       "3 אימונים בשבוע",

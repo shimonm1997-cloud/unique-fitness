@@ -17,12 +17,12 @@ export const site = {
 
   contact: {
     /** מספר וואטסאפ בפורמט בינלאומי ללא +, למשל 9725XXXXXXXX */
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || null,
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "972507433550",
     /** טלפון לחיוג, למשל 05X-XXXXXXX */
     phone: process.env.NEXT_PUBLIC_PHONE || null,
     email: process.env.NEXT_PUBLIC_EMAIL || null,
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || null,
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || null,
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/unique_fitness_il/",
+    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/share/1JsiAFDB7V/",
     googleReviews: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL || null,
   },
 } as const;

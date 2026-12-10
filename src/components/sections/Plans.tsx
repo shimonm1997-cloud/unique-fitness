@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { getPlan, type Plan } from "@/content/plans";
-import { formatILS, priceFor } from "@/lib/pricing";
+import { buyHref, formatILS, priceFor } from "@/lib/pricing";
 import { track } from "@/lib/analytics";
 import { SectionHead } from "../ui/SectionHead";
 import { Reveal } from "../ui/Reveal";
@@ -24,12 +24,15 @@ function PriceBlock({ plan }: { plan: Plan }) {
         {unit && <span className="text-mute">{unit}</span>}
       </p>
       {plan.billing === "commitment" && (
-        <p className="mt-1 text-sm text-mute">סה״כ {formatILS(p.siteTotal)} ל-{p.months} חודשים{p.hasDiscount && <> (במקום {formatILS(p.storeTotal)})</>}</p>
+        <p className="mt-1 text-sm text-mute">
+          תשלום מראש: <b className="text-bone">{formatILS(p.siteTotal)}</b> ל-{p.months} חודשים{p.hasDiscount && <> (במקום {formatILS(p.storeTotal)})</>}
+          {p.installments > 1 && <><br />עד {p.installments} תשלומים בכרטיס אשראי</>}
+        </p>
       )}
       {p.hasDiscount && (
         <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gold/12 px-3 py-1 text-sm font-semibold text-gold-hi">
           חוסכים {formatILS(plan.billing === "commitment" ? p.totalSaving : p.monthlySaving)}
-          {plan.billing !== "commitment" && " בחודש"} ({p.savingPercent}%) ברכישה באתר
+          {plan.billing === "monthly" && " בחודש"} ({p.savingPercent}%) ברכישה באתר
         </p>
       )}
     </div>
@@ -50,7 +53,7 @@ function Features({ items }: { items: string[] }) {
 
 function BuyButton({ plan, label = "לרכישה באתר" }: { plan: Plan; label?: string }) {
   return (
-    <Button href={`/join?plan=${plan.id}`} cta={`buy_${plan.id}`} className="mt-7 w-full">
+    <Button href={buyHref(plan)} cta={`buy_${plan.id}`} className="mt-7 w-full">
       {label}
     </Button>
   );

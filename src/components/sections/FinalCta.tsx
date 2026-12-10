@@ -1,4 +1,6 @@
 import { Button } from "../ui/Button";
+import { getPlan } from "@/content/plans";
+import { buyHref } from "@/lib/pricing";
 import { Reveal } from "../ui/Reveal";
 
 export function FinalCta() {
@@ -8,9 +10,9 @@ export function FinalCta() {
       <Reveal className="relative mx-auto max-w-3xl px-5 text-center">
         <p className="font-display text-sm tracking-[.4em] text-gold" dir="ltr">STRONGER THAN YESTERDAY</p>
         <h2 className="mt-4 text-4xl font-black leading-tight md:text-6xl text-balance">האימון הראשון שלך <span className="text-gold-grad">כבר מחכה</span>.</h2>
-        <p className="mt-5 text-lg text-bone/80">חודש היכרות בלי התחייבות, או מסלול מלא ב-10% הנחה ברכישה באתר.</p>
+        <p className="mt-5 text-lg text-bone/80">חודש היכרות ב-299 ₪ במקום 400 ₪, או מסלול מלא ב-10% הנחה ברכישה באתר.</p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button href="/join?plan=trial-month" size="lg" cta="final_trial">מתחילים חודש היכרות</Button>
+          <Button href={buyHref(getPlan("trial-month")!)} size="lg" cta="final_trial">מתחילים חודש היכרות</Button>
           <Button href="#plans" size="lg" variant="ghost" cta="final_plans">לכל המסלולים</Button>
         </div>
       </Reveal>

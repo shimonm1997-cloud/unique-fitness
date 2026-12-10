@@ -10,6 +10,8 @@ export type NewOrder = {
   planName: string;
   billing: string;
   amount: number;
+  /** מספר תשלומים מקסימלי שמותר בעמוד הסליקה */
+  installments: number;
   monthly: number;
   storeMonthly: number;
   fullName: string;
@@ -40,6 +42,7 @@ const map = (r: Row): Order => ({
   planName: r.plan_name as string,
   billing: r.billing as string,
   amount: Number(r.amount_ils),
+  installments: Number(r.installments ?? 1),
   monthly: Number(r.monthly_ils),
   storeMonthly: Number(r.store_monthly_ils),
   fullName: r.full_name as string,
@@ -66,9 +69,9 @@ export async function createOrGetOrder(o: NewOrder): Promise<{ order: Order; exi
   if (!sql) throw new Error("DATABASE_URL not configured");
   const id = randomUUID();
   const inserted = await sql<Row[]>`
-    insert into orders (id, idempotency_key, status, plan_id, plan_name, billing, amount_ils, monthly_ils, store_monthly_ils,
+    insert into orders (id, idempotency_key, status, plan_id, plan_name, billing, amount_ils, installments, monthly_ils, store_monthly_ils,
       full_name, phone, email, audience, marketing_opt_in, utm)
-    values (${id}, ${o.idempotencyKey}, ${o.status}, ${o.planId}, ${o.planName}, ${o.billing}, ${o.amount}, ${o.monthly}, ${o.storeMonthly},
+    values (${id}, ${o.idempotencyKey}, ${o.status}, ${o.planId}, ${o.planName}, ${o.billing}, ${o.amount}, ${o.installments}, ${o.monthly}, ${o.storeMonthly},
       ${o.fullName}, ${o.phone}, ${o.email}, ${o.audience}, ${o.marketingOptIn}, ${sql.json(o.utm)})
     on conflict (idempotency_key) do nothing
     returning *`;
