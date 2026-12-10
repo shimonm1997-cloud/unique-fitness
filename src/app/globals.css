@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 /*
- * שפת המותג: שחור + זהב (מתוך מחירון 2027).
- * TODO(brand): להחליף בקודי ה-HEX המדויקים מקובצי המותג המקוריים כשיתקבלו.
+ * שפת המותג: שחור + זהב. --color-gold נדגם מהלוגו המקורי (#C2852C).
  */
 @theme {
   --color-ink: #0b0b0c;
@@ -11,9 +10,9 @@
   --color-line: #2c2c30;
   --color-bone: #f4efe6;
   --color-mute: #a7a29a;
-  --color-gold: #c9a55c;
-  --color-gold-hi: #e6cb8b;
-  --color-gold-lo: #8f7037;
+  --color-gold: #c2852c;
+  --color-gold-hi: #e0a855;
+  --color-gold-lo: #8a5c1c;
 
   --font-sans: var(--font-heebo), system-ui, sans-serif;
   --font-display: var(--font-oswald), var(--font-heebo), sans-serif;

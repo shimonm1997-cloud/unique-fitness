@@ -1,12 +1,16 @@
-/**
- * TODO(brand): להחליף בקובץ הלוגו המקורי (SVG) ב-public/brand/logo.svg.
- * עד אז — סימן מילולי זמני בלבד, ללא סמל, כדי לא "לצייר מחדש" את הלוגו של העסק.
- */
-export function Logo({ className = "" }: { className?: string }) {
+import Image from "next/image";
+import logo from "../../../public/brand/logo.png";
+
+/** הלוגו המקורי של UNIQUE (חולץ מהקובץ שסופק, ללא שינוי צורה או צבע; רקע שקוף). */
+export function Logo({ className = "", height = 36 }: { className?: string; height?: number }) {
   return (
-    <span className={`inline-flex flex-col items-center leading-none ${className}`} aria-label="Unique Fitness">
-      <span className="font-display text-2xl font-semibold lowercase tracking-wide text-gold-grad">unique</span>
-      <span className="mt-0.5 text-[9px] font-semibold tracking-[.45em] text-gold/80" dir="ltr">FITNESS</span>
-    </span>
+    <Image
+      src={logo}
+      alt="Unique"
+      priority
+      style={{ height, width: "auto" }}
+      className={className}
+      sizes="200px"
+    />
   );
 }

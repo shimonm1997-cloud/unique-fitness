@@ -134,11 +134,11 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
         </div>
 
         <div className="mt-6 space-y-3 text-sm">
-          <label className="flex gap-3"><input type="checkbox" name="acceptTerms" required className="mt-0.5 size-5 accent-[#c9a55c]" />
+          <label className="flex gap-3"><input type="checkbox" name="acceptTerms" required className="mt-0.5 size-5 accent-[#c2852c]" />
             <span>קראתי ואני מאשר/ת את <Link href="/terms" target="_blank" className="text-gold underline">התקנון ותנאי הביטול</Link>.</span></label>
-          <label className="flex gap-3"><input type="checkbox" name="acceptHealth" required className="mt-0.5 size-5 accent-[#c9a55c]" />
+          <label className="flex gap-3"><input type="checkbox" name="acceptHealth" required className="mt-0.5 size-5 accent-[#c2852c]" />
             <span>ידוע לי שלפני האימון הראשון יש למלא הצהרת בריאות.</span></label>
-          <label className="flex gap-3"><input type="checkbox" name="marketingOptIn" className="mt-0.5 size-5 accent-[#c9a55c]" />
+          <label className="flex gap-3"><input type="checkbox" name="marketingOptIn" className="mt-0.5 size-5 accent-[#c2852c]" />
             <span className="text-mute">אשמח לקבל עדכונים והטבות מ-UNIQUE (לא חובה).</span></label>
         </div>
 

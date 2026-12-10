@@ -14,8 +14,8 @@ Hero (בחירת מתחם) → בעיה → השיטה → למה יוניק + �
 | המלצות מתאמנים (אמיתיות, באישור) | `src/content/testimonials.ts` |
 | תמונות / סרטונים | `public/media/` + `src/content/media.ts` |
 | כתובת וערוצי תקשורת | `.env` (ראו `.env.example`) |
-| לוגו | `src/components/ui/Logo.tsx` (להחליף בקובץ המקורי) |
-| צבעי מותג | `src/app/globals.css` (`@theme`) |
+| לוגו | `public/brand/logo.png` (מקורי, רקע שקוף) · סמל: `public/brand/mark.png` |
+| צבעי מותג | `src/app/globals.css` (`@theme`) · זהב: `#C2852C` |
 
 ## רכישה
 1. `/join?plan=<id>` – טופס (ולידציה, honeypot, rate-limit, מפתח idempotency נגד כפילויות).

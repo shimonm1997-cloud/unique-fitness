@@ -16,7 +16,7 @@ type Props = {
 
 const base = "inline-flex items-center justify-center gap-2 rounded-full font-bold tracking-tight transition duration-300 will-change-transform active:scale-[.98]";
 const variants = {
-  gold: "bg-gold-grad text-ink shadow-[0_10px_40px_-10px_rgba(201,165,92,.6)] hover:shadow-[0_14px_50px_-8px_rgba(230,203,139,.75)] hover:-translate-y-0.5",
+  gold: "bg-gold-grad text-ink shadow-[0_10px_40px_-10px_rgba(194,133,44,.6)] hover:shadow-[0_14px_50px_-8px_rgba(224,168,85,.75)] hover:-translate-y-0.5",
   ghost: "border border-white/20 text-bone hover:border-gold hover:text-gold-hi bg-white/[.03] backdrop-blur",
 };
 const sizes = { md: "h-12 px-6 text-base", lg: "h-14 px-8 text-lg" };

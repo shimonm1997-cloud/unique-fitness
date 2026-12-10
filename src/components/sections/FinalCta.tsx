@@ -4,7 +4,7 @@ import { Reveal } from "../ui/Reveal";
 export function FinalCta() {
   return (
     <section className="grain relative overflow-hidden py-24 md:py-32">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,165,92,.18),transparent_65%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(194,133,44,.18),transparent_65%)]" />
       <Reveal className="relative mx-auto max-w-3xl px-5 text-center">
         <p className="font-display text-sm tracking-[.4em] text-gold" dir="ltr">STRONGER THAN YESTERDAY</p>
         <h2 className="mt-4 text-4xl font-black leading-tight md:text-6xl text-balance">האימון הראשון שלך <span className="text-gold-grad">כבר מחכה</span>.</h2>

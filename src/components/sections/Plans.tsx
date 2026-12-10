@@ -114,7 +114,7 @@ export function Plans() {
             <div className="mt-auto"><BuyButton plan={group} /></div>
           </Reveal>
 
-          <Reveal delay={80} className={`${card} relative border-gold/60 bg-gradient-to-b from-graphite to-ink shadow-[0_30px_80px_-30px_rgba(201,165,92,.45)]`}>
+          <Reveal delay={80} className={`${card} relative border-gold/60 bg-gradient-to-b from-graphite to-ink shadow-[0_30px_80px_-30px_rgba(194,133,44,.45)]`}>
             <span className="absolute -top-3 right-7 rounded-full bg-gold-grad px-3 py-1 text-xs font-black text-ink">הכי משתלם</span>
             <Icon name="clock" className="size-8 text-gold" />
             <h3 className="mt-4 text-2xl font-black">מנוי התמדה</h3>
