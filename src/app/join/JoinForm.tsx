@@ -81,34 +81,34 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
   if (status === "manual") {
     const wa = whatsappLink(manualText);
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-gold/40 bg-coal p-8 text-center">
-        <h1 className="text-3xl font-black">כמעט שם!</h1>
+      <div className="mx-auto max-w-xl border border-gold/40 bg-coal p-8 text-center">
+        <h1 className="display text-5xl">כמעט שם!</h1>
         <p className="mt-3 text-bone/80">התשלום המקוון באתר עדיין לא פעיל. שלחו לנו את הפרטים בוואטסאפ ונשלים את ההצטרפות במחיר האתר – <b className="text-gold-hi">{formatILS(opt.price.chargeNow)}</b>.</p>
         {wa ? (
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex h-14 items-center justify-center rounded-full bg-[#25D366] px-8 text-lg font-bold text-white">שליחת הפרטים בוואטסאפ</a>
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex h-14 items-center justify-center bg-[#25D366] px-8 text-lg font-bold text-white">שליחת הפרטים בוואטסאפ</a>
         ) : (
-          <p className="mt-6 rounded-xl border border-dashed border-gold/40 p-4 text-sm text-gold-hi">TODO: להגדיר NEXT_PUBLIC_WHATSAPP_NUMBER</p>
+          <p className="mt-6 border border-dashed border-gold/40 p-4 text-sm text-gold-hi">TODO: להגדיר NEXT_PUBLIC_WHATSAPP_NUMBER</p>
         )}
       </div>
     );
   }
 
   const err = (k: string) => fieldErrors[k]?.[0];
-  const input = "mt-1.5 h-13 w-full rounded-xl border border-white/12 bg-ink px-4 text-base text-bone placeholder:text-mute/60 focus:border-gold focus:outline-none";
+  const input = "mt-1.5 h-13 w-full border border-white/12 bg-ink px-4 text-base text-bone placeholder:text-mute/60 focus:border-gold focus:outline-none";
   const onFirstInput = () => { if (!started.current) { started.current = true; track("checkout_form_start", { plan: planId }); } };
 
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_380px]">
       <form onSubmit={onSubmit} onInput={onFirstInput} noValidate className="order-2 md:order-1">
-        <h1 className="text-3xl font-black md:text-4xl">עוד רגע ואת/ה בפנים.</h1>
+        <h1 className="display text-6xl md:text-7xl">עוד רגע ואת/ה בפנים.</h1>
         <p className="mt-2 text-mute">ממלאים פרטים, עוברים לתשלום מאובטח, וזהו.</p>
-        {cancelled && <p className="mt-5 rounded-xl border border-gold/30 bg-gold/5 p-4 text-sm">התשלום בוטל. אפשר לנסות שוב – לא בוצע חיוב.</p>}
+        {cancelled && <p className="mt-5 border border-gold/30 bg-gold/5 p-4 text-sm">התשלום בוטל. אפשר לנסות שוב – לא בוצע חיוב.</p>}
 
         <fieldset className="mt-8">
           <legend className="text-sm font-bold">מתחם</legend>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {(["men", "women"] as const).map((a) => (
-              <label key={a} className={`flex h-12 cursor-pointer items-center justify-center rounded-xl border text-sm font-bold transition ${audience === a ? "border-gold bg-gold/10 text-gold-hi" : "border-white/12 text-mute"}`}>
+              <label key={a} className={`flex h-12 cursor-pointer items-center justify-center border text-sm font-bold transition ${audience === a ? "border-gold bg-gold/10 text-gold-hi" : "border-white/12 text-mute"}`}>
                 <input type="radio" name="audience" value={a} checked={audience === a} onChange={() => setAudience(a)} className="sr-only" />
                 {a === "men" ? "מתחם הגברים" : "מתחם הנשים"}
               </label>
@@ -142,17 +142,17 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
             <span className="text-mute">אשמח לקבל עדכונים והטבות מ-UNIQUE (לא חובה).</span></label>
         </div>
 
-        {error && <p role="alert" className="mt-5 rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm">{error}</p>}
+        {error && <p role="alert" className="mt-5 border border-red-500/40 bg-red-500/10 p-4 text-sm">{error}</p>}
 
-        <button type="submit" disabled={status === "sending"} className="mt-7 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-gold-grad text-lg font-bold text-ink transition disabled:opacity-60">
+        <button type="submit" disabled={status === "sending"} className="mt-7 flex h-14 w-full items-center justify-center gap-2 bg-gold-grad text-lg font-bold text-ink transition disabled:opacity-60">
           {status === "sending" ? "מעבירים לתשלום…" : <>למעבר לתשלום מאובטח · {formatILS(opt.price.chargeNow)}</>}
         </button>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-mute"><Icon name="shield" className="size-4 text-gold" />התשלום מתבצע בעמוד מאובטח של חברת הסליקה. פרטי האשראי לא נשמרים אצלנו.</p>
       </form>
 
-      <aside className="order-1 h-fit rounded-3xl border border-white/10 bg-coal p-6 md:order-2 md:sticky md:top-6">
+      <aside className="order-1 h-fit border border-white/10 bg-coal p-6 md:order-2 md:sticky md:top-6">
         <label className="block text-sm text-mute">המסלול שבחרת
-          <select value={planId} onChange={(e) => { setPlanId(e.target.value); track("select_plan", { plan: e.target.value }); }} className="mt-1.5 h-12 w-full rounded-xl border border-white/12 bg-ink px-3 text-base font-bold text-bone">
+          <select value={planId} onChange={(e) => { setPlanId(e.target.value); track("select_plan", { plan: e.target.value }); }} className="mt-1.5 h-12 w-full border border-white/12 bg-ink px-3 text-base font-bold text-bone">
             {options.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
           </select>
         </label>

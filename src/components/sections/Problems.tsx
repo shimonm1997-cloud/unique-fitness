@@ -8,15 +8,17 @@ export function Problems() {
   const { audience } = useAudience();
   const p = audienceCopy[audience].problems;
   return (
-    <section className="relative py-24 md:py-32" aria-labelledby="problems-h">
-      <div className="mx-auto max-w-7xl px-5">
-        <SectionHead eyebrow="מכירים את זה?" title={<span id="problems-h">{p.title}</span>} />
-        <div className="grid gap-4 md:grid-cols-2">
+    <section className="py-28 md:py-40" aria-labelledby="problems-h">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <SectionHead index="01" eyebrow="מכירים את זה?" title={<span id="problems-h">{p.title}</span>} />
+        <div className="grid gap-x-16 md:grid-cols-2">
           {p.items.map((it, i) => (
-            <Reveal key={it.title} delay={i * 80} className="group rounded-3xl border border-white/8 bg-coal p-7 transition hover:border-gold/40">
-              <span className="font-display text-sm text-gold/70" dir="ltr">0{i + 1}</span>
-              <h3 className="mt-2 text-xl font-bold">{it.title}</h3>
-              <p className="mt-2 text-mute">{it.text}</p>
+            <Reveal key={it.title} delay={(i % 2) * 80} className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-white/10 py-8 md:py-10">
+              <span className="font-num text-lg text-gold" dir="ltr">0{i + 1}</span>
+              <div>
+                <h3 className="text-2xl font-bold md:text-[1.7rem]">{it.title}</h3>
+                <p className="mt-3 text-lg font-light leading-relaxed text-bone/65">{it.text}</p>
+              </div>
             </Reveal>
           ))}
         </div>

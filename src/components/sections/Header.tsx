@@ -7,8 +7,8 @@ import { Icon } from "../ui/Icon";
 
 const nav = [
   { href: "#method", label: "השיטה" },
-  { href: "#why", label: "למה יוניק" },
-  { href: "#proof", label: "מתאמנים" },
+  { href: "#gallery", label: "המקום" },
+  { href: "#about", label: "עלינו" },
   { href: "#plans", label: "מסלולים" },
   { href: "#faq", label: "שאלות" },
 ];
@@ -23,22 +23,23 @@ export function Header() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "bg-ink/80 backdrop-blur-xl border-b border-white/5" : "bg-transparent"}`}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20">
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${scrolled || open ? "border-b border-white/8 bg-ink/90 backdrop-blur-xl" : "bg-transparent"}`}>
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:h-20 md:px-10">
         <Link href="/" aria-label="Unique Fitness – דף הבית"><Logo /></Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="ניווט ראשי">
-          {nav.map((n) => <a key={n.href} href={n.href} className="text-sm text-bone/80 transition hover:text-gold-hi">{n.label}</a>)}
+        <nav className="hidden items-center gap-10 md:flex" aria-label="ניווט ראשי">
+          {nav.map((n) => <a key={n.href} href={n.href} className="text-[15px] text-bone/75 transition hover:text-bone">{n.label}</a>)}
         </nav>
         <div className="flex items-center gap-3">
-          <span className="hidden md:block"><Button href="#plans" cta="header_join" className="h-10! px-5! text-sm!">הצטרפות</Button></span>
-          <button className="md:hidden p-2" aria-label={open ? "סגירת תפריט" : "פתיחת תפריט"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span className="hidden md:block"><Button href="#plans" cta="header_join" arrow={false} className="h-10! px-5! text-sm!">הצטרפות</Button></span>
+          <button className="p-2 md:hidden" aria-label={open ? "סגירת תפריט" : "פתיחת תפריט"} aria-expanded={open} onClick={() => setOpen(!open)}>
             <Icon name={open ? "close" : "menu"} className="size-6" />
           </button>
         </div>
       </div>
       {open && (
-        <nav className="border-t border-white/5 bg-ink/95 px-5 pb-6 pt-2 backdrop-blur-xl md:hidden" aria-label="ניווט נייד">
-          {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-white/5 py-4 text-lg">{n.label}</a>)}
+        <nav className="px-5 pb-8 pt-2 md:hidden" aria-label="ניווט נייד">
+          {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="display block border-b border-white/8 py-4 text-4xl">{n.label}</a>)}
+          <Button href="#plans" cta="menu_join" className="mt-6 w-full">הצטרפות ל-UNIQUE</Button>
         </nav>
       )}
     </header>

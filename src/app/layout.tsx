@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Heebo, Oswald } from "next/font/google";
+import { Heebo, Karantina, Oswald } from "next/font/google";
 import "./globals.css";
 import { site, fullAddress } from "@/content/site";
 import { AudienceProvider } from "@/components/AudienceProvider";
@@ -7,6 +7,7 @@ import { Tracking } from "@/components/Tracking";
 
 const heebo = Heebo({ subsets: ["hebrew", "latin"], variable: "--font-heebo", display: "swap" });
 const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", display: "swap" });
+const karantina = Karantina({ subsets: ["hebrew", "latin"], weight: ["400", "700"], variable: "--font-karantina", display: "swap" });
 
 const title = "UNIQUE FITNESS | אימוני כוח בליווי אישי בכפר יונה";
 const description = "אימוני כוח בליווי אישי: תוכנית מותאמת, אפליקציה שמודדת התקדמות וקבוצות קטנות בהדרכה מלאה. מתחמי גברים ונשים בהפרדה מלאה. חודש היכרות ללא התחייבות, 10% הנחה ברכישה באתר.";
@@ -37,7 +38,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="he" dir="rtl" className={`${heebo.variable} ${oswald.variable}`}>
+    <html lang="he" dir="rtl" className={`${heebo.variable} ${oswald.variable} ${karantina.variable}`}>
       <body className="min-h-svh font-sans">
         <noscript><style>{`.reveal{opacity:1!important;transform:none!important}`}</style></noscript>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:right-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">דילוג לתוכן</a>

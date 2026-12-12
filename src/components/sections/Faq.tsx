@@ -4,17 +4,17 @@ import { Icon } from "../ui/Icon";
 
 export function Faq() {
   return (
-    <section id="faq" className="border-t border-white/5 py-24 md:py-32">
-      <div className="mx-auto max-w-3xl px-5">
-        <SectionHead eyebrow="שאלות ותשובות" title="כל מה שרציתם לדעת לפני שמתחילים" />
-        <div className="divide-y divide-white/8 rounded-3xl border border-white/8 bg-coal">
+    <section id="faq" className="py-28 md:py-40">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 md:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+        <SectionHead index="09" eyebrow="שאלות ותשובות" title="לפני שמתחילים." className="lg:sticky lg:top-28 lg:self-start" />
+        <div className="border-b border-white/10">
           {faq.map((f) => (
-            <details key={f.q} className="group px-6 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold">
+            <details key={f.q} className="group border-t border-white/10 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold md:text-xl">
                 {f.q}
-                <Icon name="plus" className="size-5 shrink-0 text-gold transition group-open:rotate-45" />
+                <Icon name="plus" className="size-5 shrink-0 text-gold transition duration-300 group-open:rotate-45" />
               </summary>
-              <p className="pb-6 text-bone/80">{f.a}</p>
+              <p className="max-w-2xl pb-7 text-lg font-light leading-relaxed text-bone/70">{f.a}</p>
             </details>
           ))}
         </div>

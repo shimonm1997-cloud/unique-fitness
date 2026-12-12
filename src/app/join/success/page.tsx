@@ -22,10 +22,10 @@ export default async function Success({ searchParams }: PageProps<"/join/success
         {paid && order ? (
           <>
             <PurchasePixel orderId={order.id} value={order.amount} planId={order.planId} />
-            <div className="mx-auto grid size-20 place-items-center rounded-full bg-gold-grad text-4xl text-ink" aria-hidden="true">✓</div>
-            <h1 className="mt-6 text-4xl font-black">ברוך הבא ל-UNIQUE!</h1>
+            <div className="mx-auto grid size-20 place-items-center bg-gold-grad text-4xl text-ink" aria-hidden="true">✓</div>
+            <h1 className="display mt-6 text-6xl">ברוך הבא ל-UNIQUE!</h1>
             <p className="mt-3 text-bone/80">{order.planName} · {formatILS(order.amount)} · אישור נשלח אליך במייל</p>
-            <ol className="mt-10 space-y-4 rounded-3xl border border-white/10 bg-coal p-7 text-start">
+            <ol className="mt-10 space-y-4 border border-white/10 bg-coal p-7 text-start">
               <li><b className="text-gold">1.</b> נחזור אליך לתיאום האימון הראשון.</li>
               <li><b className="text-gold">2.</b> לפני האימון הראשון ממלאים הצהרת בריאות.</li>
               <li><b className="text-gold">3.</b> מגיעים: {fullAddress} · <a href={wazeUrl} className="text-gold underline">Waze</a> · <a href={mapsUrl} className="text-gold underline">Maps</a></li>
@@ -34,13 +34,13 @@ export default async function Success({ searchParams }: PageProps<"/join/success
           </>
         ) : (
           <>
-            <h1 className="text-3xl font-black">מאמתים את התשלום…</h1>
+            <h1 className="display text-5xl">מאמתים את התשלום…</h1>
             <p className="mt-3 text-bone/80">אם החיוב בוצע, האישור יגיע אליך תוך דקות. אפשר לרענן את העמוד.</p>
           </>
         )}
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          {wa && <a href={wa} className="inline-flex h-12 items-center justify-center rounded-full bg-[#25D366] px-6 font-bold text-white">דברו איתנו בוואטסאפ</a>}
-          <Link href="/" className="inline-flex h-12 items-center justify-center rounded-full border border-white/20 px-6">לדף הבית</Link>
+          {wa && <a href={wa} className="inline-flex h-12 items-center justify-center bg-[#25D366] px-6 font-bold text-white">דברו איתנו בוואטסאפ</a>}
+          <Link href="/" className="inline-flex h-12 items-center justify-center border border-white/20 px-6">לדף הבית</Link>
         </div>
       </div>
     </main>

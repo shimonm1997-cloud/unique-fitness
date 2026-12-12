@@ -5,40 +5,39 @@ import { media } from "@/content/media";
 import { SectionHead } from "../ui/SectionHead";
 import { Reveal } from "../ui/Reveal";
 import { MediaSlot } from "../ui/MediaSlot";
-import { Icon } from "../ui/Icon";
-
-const icons = ["split", "clock", "chart"];
 
 export function Method() {
   const { audience } = useAudience();
   const a = audienceCopy[audience];
   return (
-    <section id="method" className="relative overflow-hidden border-y border-white/5 bg-coal py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5">
-        <SectionHead eyebrow="השיטה של יוניק" title={a.solutionTitle} sub={a.solutionSub} />
-        <div className="grid items-stretch gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <ol className="grid gap-4">
-            {method.map((m, i) => (
-              <Reveal as="li" key={m.title} delay={i * 100} className="flex gap-5 rounded-3xl border border-white/8 bg-ink/60 p-6">
-                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold-grad text-ink"><Icon name={icons[i]} className="size-6" /></span>
-                <div>
-                  <h3 className="text-xl font-bold"><span className="text-gold">{i + 1}.</span> {m.title}</h3>
-                  <p className="mt-1.5 text-mute">{m.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-          <Reveal className="relative min-h-80 overflow-hidden rounded-3xl border border-white/8">
-            <MediaSlot item={media.method} label="השיטה – אימון / אפליקציה" />
-          </Reveal>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {a.schedule.map((s) => (
-            <Reveal key={s.title} className="rounded-3xl border border-gold/20 bg-gradient-to-br from-gold/10 to-transparent p-6">
-              <h3 className="text-lg font-bold text-gold-hi">{s.title}</h3>
-              <p className="mt-1.5 text-bone/80">{s.text}</p>
+    <section id="method" className="bg-coal md:grid md:grid-cols-2">
+      <div className="px-5 py-28 md:px-10 md:py-40 lg:px-16">
+        <SectionHead index="02" eyebrow="השיטה" title={a.solutionTitle} sub={a.solutionSub} className="mb-14! md:mb-16!" />
+        <ol>
+          {method.map((m, i) => (
+            <Reveal as="li" key={m.title} delay={i * 80} className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-white/10 py-8">
+              <span className="font-num text-lg text-gold" dir="ltr">0{i + 1}</span>
+              <div>
+                <h3 className="text-2xl font-bold">{m.title}</h3>
+                <p className="mt-2 text-lg font-light leading-relaxed text-bone/65">{m.text}</p>
+              </div>
             </Reveal>
           ))}
+        </ol>
+        <Reveal className="mt-12 border border-gold/30">
+          {a.schedule.map((s, i) => (
+            <div key={s.title} className={`p-6 md:p-7 ${i ? "border-t border-gold/20" : ""}`}>
+              <h3 className="text-lg font-bold text-gold-hi">{s.title}</h3>
+              <p className="mt-1.5 font-light leading-relaxed text-bone/75">{s.text}</p>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+      <div className="relative min-h-[70svh] md:min-h-full">
+        <div className="md:sticky md:top-0 md:h-[100svh]">
+          <div className="absolute inset-0 md:relative md:h-full">
+            <MediaSlot item={media.method} label="השיטה – אימון" />
+          </div>
         </div>
       </div>
     </section>

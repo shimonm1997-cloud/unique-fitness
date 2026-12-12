@@ -15,7 +15,9 @@
   --color-gold-lo: #8a5c1c;
 
   --font-sans: var(--font-heebo), system-ui, sans-serif;
-  --font-display: var(--font-oswald), var(--font-heebo), sans-serif;
+  /* כותרות: Karantina (עברית דחוסה). מספרים ולטינית: Oswald. גוף: Heebo. */
+  --font-display: var(--font-karantina), var(--font-heebo), sans-serif;
+  --font-num: var(--font-oswald), var(--font-heebo), sans-serif;
 
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes rise {
@@ -40,19 +42,11 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-gold-hi);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
-.text-gold-grad {
-  background: linear-gradient(180deg, var(--color-gold-hi), var(--color-gold) 55%, var(--color-gold-lo));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.text-gold-grad { color: var(--color-gold); }
 
-.bg-gold-grad {
-  background: linear-gradient(135deg, var(--color-gold-hi), var(--color-gold) 50%, var(--color-gold-lo));
-}
+.bg-gold-grad { background: var(--color-gold); }
 
 .grain::after {
   content: "";
@@ -70,5 +64,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* כותרת תצוגה: דחוסה, צפופה, בלי ריווח אותיות בעברית */
+.display { font-family: var(--font-display); font-weight: 700; line-height: .86; letter-spacing: 0; }
+.hairline { border-color: rgb(255 255 255 / .1); }
