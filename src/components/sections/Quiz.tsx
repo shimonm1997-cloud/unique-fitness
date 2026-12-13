@@ -35,7 +35,7 @@ export function Quiz() {
   const q = quizQuestions[step];
 
   return (
-    <section id="quiz" className="border-y border-white/8 py-28 md:py-40">
+    <section id="quiz" className="glow-side border-y border-white/8 py-28 md:py-40">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <SectionHead index="07" eyebrow="לא בטוחים מה מתאים?" title="5 שאלות. מסלול אחד." sub="עונים בחצי דקה ומקבלים את המסלול שמתאים למטרה, לניסיון ולזמן שלכם." className="mb-0!" />
         <div aria-live="polite">

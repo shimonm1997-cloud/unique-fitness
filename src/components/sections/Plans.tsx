@@ -91,7 +91,9 @@ export function Plans() {
 
   const card = "flex flex-col border p-7 md:p-10";
   return (
-    <section ref={ref} id="plans" className="relative bg-coal py-28 md:py-40">
+    <section ref={ref} id="plans" className="relative isolate overflow-hidden bg-coal py-28 md:py-40">
+      <div className="pointer-events-none absolute inset-0 -z-10 glow-top" />
+      <p aria-hidden="true" className="display outline-faint pointer-events-none absolute -top-6 left-1/2 -z-10 -translate-x-1/2 select-none text-[22rem] md:text-[34rem]" dir="ltr">10%</p>
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionHead index="08" eyebrow="מסלולים" title={<>המסלולים של יוניק.</>} sub={<>ברכישה באתר: <b className="text-gold-hi">10% הנחה על כל מסלול</b> לעומת רכישה במקום. תשלום מאובטח, בלי לחכות לשיחה.</>} />
 

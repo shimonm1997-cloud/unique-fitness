@@ -70,3 +70,11 @@ body {
 /* כותרת תצוגה: דחוסה, צפופה, בלי ריווח אותיות בעברית */
 .display { font-family: var(--font-display); font-weight: 700; line-height: .86; letter-spacing: 0; }
 .hairline { border-color: rgb(255 255 255 / .1); }
+
+/* טקסט מתאר (ספרות ענק / סימני מים) */
+.outline-gold { color: transparent; -webkit-text-stroke: 1.5px var(--color-gold); }
+.outline-faint { color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .09); }
+
+/* זוהר זהב עדין ברקע אזור */
+.glow-top { background-image: radial-gradient(ellipse 70% 55% at 50% 0%, rgb(194 133 44 / .13), transparent 70%); }
+.glow-side { background-image: radial-gradient(ellipse 60% 70% at 85% 40%, rgb(194 133 44 / .10), transparent 70%); }

@@ -15,20 +15,29 @@ type Props = {
   arrow?: boolean;
 };
 
-const base = "group inline-flex items-center justify-center gap-3 font-semibold transition-colors duration-300";
+/** חץ ארוך (RTL: מצביע שמאלה, קדימה). */
+export function LongArrow({ className = "w-7" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 12" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M31 6H2M7 1L2 6l5 5" />
+    </svg>
+  );
+}
+
+const base = "group inline-flex items-center justify-center gap-5 font-display font-bold tracking-wide transition-colors duration-300";
 const variants = {
   gold: "bg-gold text-ink hover:bg-gold-hi",
   ghost: "border border-white/25 text-bone hover:border-gold hover:text-gold-hi",
 };
-const sizes = { md: "h-12 px-6 text-[15px]", lg: "h-14 px-8 text-base" };
+const sizes = { md: "h-12 px-6 text-[1.35rem]", lg: "h-15 px-8 text-[1.6rem]" };
 
 export function Button({ href, children, variant = "gold", size = "md", cta, className = "", external, arrow = true }: Props) {
   const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
   const onClick = () => cta && track("cta_click", { cta, href });
   const inner = (
     <>
-      <span>{children}</span>
-      {arrow && <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">←</span>}
+      <span className="leading-none">{children}</span>
+      {arrow && <LongArrow className="w-7 shrink-0 transition-transform duration-300 group-hover:-translate-x-1.5" />}
     </>
   );
   if (external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:")) {
