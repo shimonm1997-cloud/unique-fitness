@@ -35,12 +35,12 @@ export function Quiz() {
   const q = quizQuestions[step];
 
   return (
-    <section id="quiz" className="glow-side border-y border-white/8 py-28 md:py-40">
+    <section id="quiz" className="theme-light glow-side py-28 md:py-40">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <SectionHead index="07" eyebrow="לא בטוחים מה מתאים?" title="5 שאלות. מסלול אחד." sub="עונים בחצי דקה ומקבלים את המסלול שמתאים למטרה, לניסיון ולזמן שלכם." className="mb-0!" />
         <div aria-live="polite">
           <div className="mb-10 flex items-center gap-4">
-            <div className="h-px flex-1 bg-white/15" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(step, total)} aria-label="התקדמות בשאלון">
+            <div className="h-px flex-1 bg-bone/15" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(step, total)} aria-label="התקדמות בשאלון">
               <div className="h-px bg-gold transition-all duration-500" style={{ width: `${(Math.min(step, total) / total) * 100}%` }} />
             </div>
             <span className="font-num text-sm text-bone/60" dir="ltr">{String(Math.min(step + 1, total)).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
@@ -49,10 +49,10 @@ export function Quiz() {
           {!done && q && (
             <div key={q.key} className="animate-rise">
               <h3 className="display text-5xl md:text-6xl">{q.title}</h3>
-              <div className="mt-8 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
+              <div className="mt-8 grid gap-px border border-bone/10 bg-bone/10 sm:grid-cols-2">
                 {q.options.map((o) => (
                   <button key={String(o.value)} onClick={() => answer(q.key, o.value)}
-                    className="group flex min-h-20 items-center justify-between bg-ink px-6 py-5 text-start text-lg transition hover:bg-graphite">
+                    className="group flex min-h-20 items-center justify-between bg-white px-6 py-5 text-start text-lg transition hover:bg-coal">
                     {o.label}
                     <span aria-hidden="true" className="text-gold opacity-0 transition group-hover:opacity-100">←</span>
                   </button>

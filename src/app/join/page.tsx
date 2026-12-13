@@ -15,7 +15,7 @@ export default async function JoinPage({ searchParams }: PageProps<"/join">) {
   const options = plans.filter((p) => p.purchasable).map((p) => ({ id: p.id, name: p.name, price: priceFor(p), billing: p.billing, months: p.commitmentMonths ?? 1 }));
   return (
     <div className="min-h-svh bg-ink">
-      <header className="border-b border-white/5">
+      <header className="border-b border-bone/5">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
           <Link href="/" aria-label="חזרה לדף הבית"><Logo /></Link>
           <span className="text-sm text-mute">תשלום מאובטח</span>

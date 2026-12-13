@@ -15,7 +15,7 @@ export function Footer() {
   ].filter(Boolean) as { href: string; label: string }[];
 
   return (
-    <footer className="border-t border-white/8 bg-ink pb-28 pt-20 md:pb-12">
+    <footer className="border-t border-bone/8 bg-ink pb-28 pt-20 md:pb-12">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:grid-cols-3 md:px-10">
         <div>
           <Logo />
@@ -25,8 +25,8 @@ export function Footer() {
           <h2 className="text-sm text-gold">איך מגיעים</h2>
           <p className="mt-4 text-lg font-light text-bone/85">{fullAddress}</p>
           <div className="mt-4 flex gap-6 text-sm">
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="border-b border-white/25 pb-0.5 text-bone/80 hover:border-gold hover:text-bone">Google Maps</a>
-            <a href={wazeUrl} target="_blank" rel="noopener noreferrer" className="border-b border-white/25 pb-0.5 text-bone/80 hover:border-gold hover:text-bone">Waze</a>
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="border-b border-bone/25 pb-0.5 text-bone/80 hover:border-gold hover:text-bone">Google Maps</a>
+            <a href={wazeUrl} target="_blank" rel="noopener noreferrer" className="border-b border-bone/25 pb-0.5 text-bone/80 hover:border-gold hover:text-bone">Waze</a>
           </div>
         </div>
         <div>
@@ -39,7 +39,7 @@ export function Footer() {
         </div>
       </div>
       <p aria-hidden="true" className="display outline-faint mx-auto mt-20 select-none overflow-hidden text-center text-[26vw] leading-[.8] md:text-[19rem]" dir="ltr">UNIQUE</p>
-      <div className="mx-auto mt-10 flex max-w-[1400px] flex-wrap gap-x-8 gap-y-2 border-t border-white/8 px-5 pt-6 text-xs text-bone/45 md:px-10">
+      <div className="mx-auto mt-10 flex max-w-[1400px] flex-wrap gap-x-8 gap-y-2 border-t border-bone/8 px-5 pt-6 text-xs text-bone/45 md:px-10">
         <span>© {new Date().getFullYear()} Unique Fitness</span>
         <Link href="/terms" className="hover:text-bone">תקנון ותנאי ביטול</Link>
         <Link href="/privacy" className="hover:text-bone">מדיניות פרטיות</Link>

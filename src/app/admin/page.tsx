@@ -25,20 +25,20 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
       <h1 className="text-3xl font-black">ניהול – רכישות ולידים</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-4">
         {[["רכישות", paid.length], ["הכנסות", formatILS(revenue)], ["לא הושלמו (נטישה)", pending.length], ["השלמת תשלום", `${conv}%`]].map(([l, v]) => (
-          <div key={String(l)} className="rounded-2xl border border-white/10 bg-coal p-5"><p className="text-sm text-mute">{l}</p><p className="mt-1 text-2xl font-bold">{v}</p></div>
+          <div key={String(l)} className="rounded-2xl border border-bone/10 bg-coal p-5"><p className="text-sm text-mute">{l}</p><p className="mt-1 text-2xl font-bold">{v}</p></div>
         ))}
       </div>
       <nav className="mt-8 flex gap-2 text-sm">
         {[undefined, "paid", "pending", "failed"].map((s) => (
-          <a key={s ?? "all"} href={s ? `?status=${s}` : "?"} className={`rounded-full border px-4 py-1.5 ${status === s ? "border-gold text-gold-hi" : "border-white/15"}`}>{s ? labels[s as OrderStatus] : "הכול"}</a>
+          <a key={s ?? "all"} href={s ? `?status=${s}` : "?"} className={`rounded-full border px-4 py-1.5 ${status === s ? "border-gold text-gold-hi" : "border-bone/15"}`}>{s ? labels[s as OrderStatus] : "הכול"}</a>
         ))}
       </nav>
-      <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10">
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-bone/10">
         <table className="w-full text-sm">
           <thead className="bg-coal text-mute"><tr>{["תאריך", "שם", "טלפון", "מייל", "מסלול", "סכום", "מתחם", "מקור", "סטטוס"].map((h) => <th key={h} className="p-3 text-start font-medium">{h}</th>)}</tr></thead>
           <tbody>
             {orders.map((o) => (
-              <tr key={o.id} className="border-t border-white/5">
+              <tr key={o.id} className="border-t border-bone/5">
                 <td className="p-3 whitespace-nowrap">{o.createdAt.toLocaleString("he-IL")}</td>
                 <td className="p-3">{o.fullName}</td>
                 <td className="p-3" dir="ltr"><a href={`https://wa.me/${o.phone.replace(/\D/g, "").replace(/^0/, "972")}`} className="text-gold">{o.phone}</a></td>

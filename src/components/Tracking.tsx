@@ -56,11 +56,11 @@ export function Tracking() {
         `}</Script>
       )}
       {anyTracking && consent === null && (
-        <div role="dialog" aria-label="הסכמה לעוגיות" className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-2xl border border-white/10 bg-graphite/95 p-5 shadow-2xl backdrop-blur-xl">
+        <div role="dialog" aria-label="הסכמה לעוגיות" className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-2xl border border-bone/10 bg-graphite/95 p-5 shadow-2xl backdrop-blur-xl">
           <p className="text-sm text-bone/85">אנחנו משתמשים בעוגיות למדידה ולשיפור החוויה ולפרסום. <Link href="/privacy" className="text-gold underline">מדיניות פרטיות</Link></p>
           <div className="mt-4 flex gap-3">
             <button onClick={() => decide("granted")} className="h-10 flex-1 rounded-full bg-gold-grad text-sm font-bold text-ink">מאשר/ת</button>
-            <button onClick={() => decide("denied")} className="h-10 flex-1 rounded-full border border-white/20 text-sm">רק הכרחיות</button>
+            <button onClick={() => decide("denied")} className="h-10 flex-1 rounded-full border border-bone/20 text-sm">רק הכרחיות</button>
           </div>
         </div>
       )}

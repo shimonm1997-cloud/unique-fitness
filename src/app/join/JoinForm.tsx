@@ -94,7 +94,7 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
   }
 
   const err = (k: string) => fieldErrors[k]?.[0];
-  const input = "mt-1 h-12 w-full border-0 border-b border-white/20 bg-transparent px-0 text-lg text-bone placeholder:text-bone/30 focus:border-gold focus:outline-none";
+  const input = "mt-1 h-12 w-full border-0 border-b border-bone/20 bg-transparent px-0 text-lg text-bone placeholder:text-bone/30 focus:border-gold focus:outline-none";
   const onFirstInput = () => { if (!started.current) { started.current = true; track("checkout_form_start", { plan: planId }); } };
 
   return (
@@ -108,7 +108,7 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
           <legend className="text-sm font-bold">מתחם</legend>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {(["men", "women"] as const).map((a) => (
-              <label key={a} className={`flex h-12 cursor-pointer items-center justify-center border text-sm font-bold transition ${audience === a ? "border-gold bg-gold/10 text-gold-hi" : "border-white/12 text-mute"}`}>
+              <label key={a} className={`flex h-12 cursor-pointer items-center justify-center border text-sm font-bold transition ${audience === a ? "border-gold bg-gold/10 text-gold-hi" : "border-bone/12 text-mute"}`}>
                 <input type="radio" name="audience" value={a} checked={audience === a} onChange={() => setAudience(a)} className="sr-only" />
                 {a === "men" ? "מתחם הגברים" : "מתחם הנשים"}
               </label>
@@ -150,16 +150,16 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
         <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-mute"><Icon name="shield" className="size-4 text-gold" />התשלום מתבצע בעמוד מאובטח של חברת הסליקה. פרטי האשראי לא נשמרים אצלנו.</p>
       </form>
 
-      <aside className="order-1 h-fit border border-white/10 bg-coal p-6 md:order-2 md:sticky md:top-6">
+      <aside className="order-1 h-fit border border-bone/10 bg-coal p-6 md:order-2 md:sticky md:top-6">
         <label className="block text-sm text-mute">המסלול שבחרת
-          <select value={planId} onChange={(e) => { setPlanId(e.target.value); track("select_plan", { plan: e.target.value }); }} className="mt-1.5 h-12 w-full border border-white/12 bg-ink px-3 text-base font-bold text-bone">
+          <select value={planId} onChange={(e) => { setPlanId(e.target.value); track("select_plan", { plan: e.target.value }); }} className="mt-1.5 h-12 w-full border border-bone/12 bg-ink px-3 text-base font-bold text-bone">
             {options.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
           </select>
         </label>
         <ul className="mt-5 space-y-2 text-sm">
           {plan.features.map((f) => <li key={f} className="flex gap-2"><Icon name="check" className="size-4 shrink-0 text-gold" />{f}</li>)}
         </ul>
-        <dl className="mt-6 space-y-2 border-t border-white/8 pt-5 text-sm">
+        <dl className="mt-6 space-y-2 border-t border-bone/8 pt-5 text-sm">
           {opt.price.hasDiscount && <div className="flex justify-between"><dt className="text-mute">מחיר במקום</dt><dd><s>{formatILS(opt.price.storeMonthly)}</s></dd></div>}
           <div className="flex justify-between text-base font-bold"><dt>מחיר באתר{opt.billing === "one-time" ? "" : " לחודש"}</dt><dd className="text-gold-hi">{formatILS(opt.price.siteMonthly)}</dd></div>
           {opt.billing === "commitment" && <div className="flex justify-between"><dt className="text-mute">תשלום מראש ל-{opt.months} חודשים</dt><dd className="font-bold">{formatILS(opt.price.siteTotal)}</dd></div>}

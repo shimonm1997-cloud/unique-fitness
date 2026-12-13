@@ -39,7 +39,7 @@ export function SocialProof({ rating }: { rating: GoogleRating | null }) {
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionHead eyebrow="מתאמנים מספרים" title="התוצאות מדברות." />
         {rating && (
-          <Reveal className="mx-auto mb-12 flex max-w-md flex-col items-center gap-2 border border-white/8 bg-coal p-7 text-center">
+          <Reveal className="mx-auto mb-12 flex max-w-md flex-col items-center gap-2 border border-bone/8 bg-coal p-7 text-center">
             <span className="font-num text-6xl text-gold" dir="ltr">{rating.rating.toFixed(1)}</span>
             <Stars n={rating.rating} />
             <p className="text-mute">{rating.count} ביקורות ב-Google</p>
@@ -50,7 +50,7 @@ export function SocialProof({ rating }: { rating: GoogleRating | null }) {
         {list.length > 0 && (
           <div className="mb-14 grid gap-5 md:grid-cols-3">
             {list.map((t) => (
-              <Reveal key={t.name + t.quote.slice(0, 12)} className="overflow-hidden border border-white/8 bg-coal">
+              <Reveal key={t.name + t.quote.slice(0, 12)} className="overflow-hidden border border-bone/8 bg-coal">
                 {t.video ? (
                   <video className="aspect-[4/5] w-full object-cover" src={t.video} poster={t.poster} controls playsInline preload="none" />
                 ) : t.image ? (
@@ -71,13 +71,13 @@ export function SocialProof({ rating }: { rating: GoogleRating | null }) {
             <div className="mb-4 flex items-center justify-between">
               <p className="text-sm text-mute">ביקורות מ-Google</p>
               <div className="flex gap-2">
-                <button onClick={() => move(-1)} aria-label="הקודם" className="grid size-10 place-items-center rounded-full border border-white/15 hover:border-gold"><Icon name="arrow" className="size-4 rotate-180" /></button>
-                <button onClick={() => move(1)} aria-label="הבא" className="grid size-10 place-items-center rounded-full border border-white/15 hover:border-gold"><Icon name="arrow" className="size-4" /></button>
+                <button onClick={() => move(-1)} aria-label="הקודם" className="grid size-10 place-items-center rounded-full border border-bone/15 hover:border-gold"><Icon name="arrow" className="size-4 rotate-180" /></button>
+                <button onClick={() => move(1)} aria-label="הבא" className="grid size-10 place-items-center rounded-full border border-bone/15 hover:border-gold"><Icon name="arrow" className="size-4" /></button>
               </div>
             </div>
             <div ref={scroller} className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none]">
               {rating.reviews.map((r, i) => (
-                <article key={i} className="w-[85%] shrink-0 snap-start border border-white/8 bg-coal p-6 sm:w-80">
+                <article key={i} className="w-[85%] shrink-0 snap-start border border-bone/8 bg-coal p-6 sm:w-80">
                   <div className="flex items-center gap-3">
                     {r.photoUri && <Image src={r.photoUri} alt="" width={40} height={40} className="rounded-full" unoptimized />}
                     <div>

@@ -8,12 +8,12 @@ export function Problems() {
   const { audience } = useAudience();
   const p = audienceCopy[audience].problems;
   return (
-    <section className="py-28 md:py-40" aria-labelledby="problems-h">
+    <section className="theme-light py-28 md:py-40" aria-labelledby="problems-h">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionHead index="01" eyebrow="מכירים את זה?" title={<span id="problems-h">{p.title}</span>} />
         <div className="grid gap-x-16 md:grid-cols-2">
           {p.items.map((it, i) => (
-            <Reveal key={it.title} delay={(i % 2) * 80} className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-white/10 py-8 md:py-10">
+            <Reveal key={it.title} delay={(i % 2) * 80} className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-bone/10 py-8 md:py-10">
               <span className="font-num text-lg text-gold" dir="ltr">0{i + 1}</span>
               <div>
                 <h3 className="text-2xl font-bold md:text-[1.7rem]">{it.title}</h3>

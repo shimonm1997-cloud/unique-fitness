@@ -5,7 +5,7 @@ import { Logo } from "./ui/Logo";
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="min-h-svh bg-ink">
-      <header className="border-b border-white/5"><div className="mx-auto flex h-16 max-w-3xl items-center px-5"><Link href="/"><Logo /></Link></div></header>
+      <header className="border-b border-bone/5"><div className="mx-auto flex h-16 max-w-3xl items-center px-5"><Link href="/"><Logo /></Link></div></header>
       <main id="main" className="mx-auto max-w-3xl px-5 py-12 leading-8 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_li]:list-disc [&_ul]:ps-5">
         <h1 className="text-3xl font-black">{title}</h1>
         {children}

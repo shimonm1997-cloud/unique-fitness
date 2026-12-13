@@ -16,10 +16,10 @@ function Facts({ rating }: { rating: GoogleRating | null }) {
     rating ? { big: rating.rating.toFixed(1), small: `${rating.count} ביקורות ב-Google` } : { big: "10%", small: "הנחה על כל מסלול ברכישה באתר" },
   ];
   return (
-    <div className="relative z-10 border-y border-white/10 bg-ink/70 backdrop-blur-md">
+    <div className="relative z-10 border-y border-bone/10 bg-ink/70 backdrop-blur-md">
       <ul className="mx-auto grid max-w-[1400px] grid-cols-2 md:grid-cols-4">
         {items.map((it, i) => (
-          <li key={it.small} className={`px-5 py-6 md:px-10 md:py-8 ${i % 2 ? "border-r border-white/10" : ""} ${i > 1 ? "border-t border-white/10 md:border-t-0" : ""} ${i === 2 ? "md:border-r" : ""}`}>
+          <li key={it.small} className={`px-5 py-6 md:px-10 md:py-8 ${i % 2 ? "border-r border-bone/10" : ""} ${i > 1 ? "border-t border-bone/10 md:border-t-0" : ""} ${i === 2 ? "md:border-r" : ""}`}>
             <p className={`display text-4xl md:text-5xl ${it.accent ? "text-gold" : ""}`}>{it.big}</p>
             <p className="mt-2 text-sm font-light text-bone/55">{it.small}</p>
           </li>

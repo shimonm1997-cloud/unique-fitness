@@ -4,12 +4,12 @@ import { Icon } from "../ui/Icon";
 
 export function Faq() {
   return (
-    <section id="faq" className="py-28 md:py-40">
+    <section id="faq" className="theme-light py-28 md:py-40">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 md:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <SectionHead index="09" eyebrow="שאלות ותשובות" title="לפני שמתחילים." className="lg:sticky lg:top-28 lg:self-start" />
-        <div className="border-b border-white/10">
+        <div className="border-b border-bone/10">
           {faq.map((f) => (
-            <details key={f.q} className="group border-t border-white/10 [&_summary::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group border-t border-bone/10 [&_summary::-webkit-details-marker]:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold md:text-xl">
                 {f.q}
                 <Icon name="plus" className="size-5 shrink-0 text-gold transition duration-300 group-open:rotate-45" />

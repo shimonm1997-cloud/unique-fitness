@@ -23,7 +23,7 @@ export function Header() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${scrolled || open ? "border-b border-white/8 bg-ink/90 backdrop-blur-xl" : "bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${scrolled || open ? "border-b border-bone/8 bg-ink/90 backdrop-blur-xl" : "bg-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:h-20 md:px-10">
         <Link href="/" aria-label="Unique Fitness – דף הבית"><Logo /></Link>
         <nav className="hidden items-center gap-10 md:flex" aria-label="ניווט ראשי">
@@ -38,7 +38,7 @@ export function Header() {
       </div>
       {open && (
         <nav className="px-5 pb-8 pt-2 md:hidden" aria-label="ניווט נייד">
-          {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="display block border-b border-white/8 py-4 text-4xl">{n.label}</a>)}
+          {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="display block border-b border-bone/8 py-4 text-4xl">{n.label}</a>)}
           <Button href="#plans" cta="menu_join" className="mt-6 w-full">הצטרפות ל-UNIQUE</Button>
         </nav>
       )}

@@ -8,7 +8,7 @@ import { MediaSlot } from "../ui/MediaSlot";
  */
 export function About() {
   return (
-    <section id="about" className="bg-coal md:grid md:grid-cols-2">
+    <section id="about" className="theme-light bg-coal md:grid md:grid-cols-2">
       <div className="relative min-h-[80svh] md:order-last md:min-h-[100svh]">
         <MediaSlot item={media.aboutShimon} label="שמעון" />
       </div>
@@ -19,12 +19,12 @@ export function About() {
           </p>
           <h2 className="display text-[3.4rem] md:text-[5.5rem]">שמעון וגלית מיארה</h2>
         </Reveal>
-        <Reveal delay={80} className="mt-12 border-t border-white/10 pt-8">
+        <Reveal delay={80} className="mt-12 border-t border-bone/10 pt-8">
           <h3 className="text-2xl font-bold">שמעון</h3>
           <p className="mt-1 text-gold">אחראי על התוכניות והאימון</p>
           <p className="mt-4 text-lg font-light leading-relaxed text-bone/75">מגיע מעולם הליווי האונליין, עם מתאמנים שנמצאים איתו כבר 7 שנים – חלקם בני 60–70. פיתח את האפליקציה של יוניק, שמעדכנת אוטומטית משקלי עבודה והתקדמות. לוקח כל מתאמן מהסקוואט הראשון ועד התוצאות.</p>
         </Reveal>
-        <Reveal delay={160} className="mt-10 border-t border-white/10 pt-8">
+        <Reveal delay={160} className="mt-10 border-t border-bone/10 pt-8">
           <h3 className="text-2xl font-bold">גלית</h3>
           <p className="mt-1 text-gold">אחראית על השירות וההצטרפות</p>
           <p className="mt-4 text-lg font-light leading-relaxed text-bone/75">הכתובת שלכם לכל שאלה – מההצטרפות ועד שהאימונים הופכים לשגרה.</p>

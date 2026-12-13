@@ -41,7 +41,7 @@ function PriceBlock({ plan }: { plan: Plan }) {
 
 function Features({ items }: { items: string[] }) {
   return (
-    <ul className="mt-8 border-t border-white/10 pt-6 space-y-3">
+    <ul className="mt-8 border-t border-bone/10 pt-6 space-y-3">
       {items.map((f) => (
         <li key={f} className="flex items-start gap-3 font-light text-bone/80">
           <span className="mt-[.7em] h-px w-3 shrink-0 bg-gold" aria-hidden="true" /> {f}
@@ -61,7 +61,7 @@ function BuyButton({ plan, label = "לרכישה באתר" }: { plan: Plan; labe
 
 function Seg<T extends string | number>({ value, options, onChange, label }: { value: T; options: { v: T; l: string }[]; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="mt-6 grid auto-cols-fr grid-flow-col border border-white/15">
+    <div role="radiogroup" aria-label={label} className="mt-6 grid auto-cols-fr grid-flow-col border border-bone/15">
       {options.map((o) => (
         <button key={String(o.v)} role="radio" aria-checked={value === o.v} onClick={() => onChange(o.v)}
           className={`h-11 text-sm font-medium transition ${value === o.v ? "bg-bone text-ink" : "text-bone/60 hover:text-bone"}`}>{o.l}</button>
@@ -109,7 +109,7 @@ export function Plans() {
         </Reveal>
 
         <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
-          <Reveal className={`${card} border-white/10 bg-ink/60`}>
+          <Reveal className={`${card} border-bone/10 bg-ink/60`}>
             <h3 className="display text-5xl">אימונים קבוצתיים</h3>
             <p className="mt-2 font-light text-bone/60">בהדרכה מלאה · חודש בחודשו</p>
             <Seg label="מספר אימונים בשבוע" value={groupId} onChange={setGroupId} options={[{ v: "group-1", l: "1 בשבוע" }, { v: "group-2", l: "עד 2" }, { v: "group-3", l: "עד 3" }]} />
@@ -128,7 +128,7 @@ export function Plans() {
             <div className="mt-auto"><BuyButton plan={commit} /></div>
           </Reveal>
 
-          <Reveal delay={160} className={`${card} border-white/10 bg-ink/60`}>
+          <Reveal delay={160} className={`${card} border-bone/10 bg-ink/60`}>
             <h3 className="display text-5xl">{vip.name}</h3>
             <p className="mt-2 font-light text-bone/60">{vip.tagline}</p>
             <div className="mt-6"><PriceBlock plan={vip} /></div>

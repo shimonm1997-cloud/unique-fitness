@@ -27,7 +27,7 @@ export function LongArrow({ className = "w-7" }: { className?: string }) {
 const base = "group inline-flex items-center justify-center gap-5 font-display font-bold tracking-wide transition-colors duration-300";
 const variants = {
   gold: "bg-gold text-ink hover:bg-gold-hi",
-  ghost: "border border-white/25 text-bone hover:border-gold hover:text-gold-hi",
+  ghost: "border border-bone/25 text-bone hover:border-gold hover:text-gold-hi",
 };
 const sizes = { md: "h-12 px-6 text-[1.35rem]", lg: "h-15 px-8 text-[1.6rem]" };
 
