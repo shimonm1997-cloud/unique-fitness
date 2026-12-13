@@ -9,7 +9,7 @@ export function Gallery() {
   return (
     <section id="gallery" aria-labelledby="gallery-h" className="theme-light pb-24 md:pb-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <SectionHead index="05" eyebrow="המקום" title={<span id="gallery-h">מתחם לאימוני כוח. <span className="text-gold">בלי הליכון אחד.</span></span>} sub="מוטות, מתקני כוח ומשקולות חופשיות. כל מה שצריך כדי להתחזק – ושום דבר שלא." />
+        <SectionHead index="05" eyebrow="המקום" title={<span id="gallery-h">מתחם לאימוני כוח.</span>} sub="מוטות, מתקני כוח ומשקולות חופשיות. כל מה שצריך כדי להתחזק – ושום דבר שלא." />
       </div>
       <Reveal className="grid grid-cols-2 gap-1 md:grid-cols-4">
         {gallery.map((g) => (
