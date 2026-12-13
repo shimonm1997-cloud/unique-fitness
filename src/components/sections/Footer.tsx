@@ -39,7 +39,7 @@ export function Footer() {
         </div>
       </div>
       <p aria-hidden="true" className="display outline-faint mx-auto mt-20 select-none overflow-hidden text-center text-[26vw] leading-[.8] md:text-[19rem]" dir="ltr">UNIQUE</p>
-      <div className="mx-auto mt-10 flex max-w-[1400px] flex-wrap gap-x-8 gap-y-2 border-t border-bone/8 px-5 pt-6 text-xs text-bone/45 md:px-10">
+      <div className="mx-auto mt-10 flex max-w-[1400px] flex-wrap gap-x-8 gap-y-2 border-t border-bone/8 px-5 pt-6 text-xs text-bone/60 md:px-10">
         <span>© {new Date().getFullYear()} Unique Fitness</span>
         <Link href="/terms" className="hover:text-bone">תקנון ותנאי ביטול</Link>
         <Link href="/privacy" className="hover:text-bone">מדיניות פרטיות</Link>

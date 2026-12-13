@@ -7,7 +7,7 @@ import { Reveal } from "../ui/Reveal";
 export function Gallery() {
   if (!gallery.length) return null;
   return (
-    <section id="gallery" aria-labelledby="gallery-h" className="theme-light pb-24 md:pb-32">
+    <section id="gallery" aria-labelledby="gallery-h" className="theme-light bg-coal pb-24 pt-24 md:pb-32 md:pt-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionHead index="05" eyebrow="המקום" title={<span id="gallery-h">מתחם לאימוני כוח.</span>} sub="מוטות, מתקני כוח ומשקולות חופשיות. כל מה שצריך כדי להתחזק – ושום דבר שלא." />
       </div>

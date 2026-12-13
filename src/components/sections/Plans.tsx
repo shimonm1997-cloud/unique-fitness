@@ -14,14 +14,14 @@ function PriceBlock({ plan }: { plan: Plan }) {
   return (
     <div>
       {p.hasDiscount && (
-        <p className="text-sm text-bone/50">
+        <p className="text-sm text-bone/60">
           במקום: <s className="decoration-gold/60">{formatILS(p.storeMonthly)}</s> {unit}
         </p>
       )}
       <p className="mt-1 flex items-baseline gap-2">
         <span className="font-num text-6xl font-medium text-bone" dir="ltr">{p.siteMonthly.toLocaleString("he-IL")}</span>
         <span className="text-xl text-bone/80">₪</span>
-        {unit && <span className="text-bone/50">{unit}</span>}
+        {unit && <span className="text-bone/60">{unit}</span>}
       </p>
       {plan.billing === "commitment" && (
         <p className="mt-2 text-sm leading-relaxed text-bone/60">
@@ -137,7 +137,7 @@ export function Plans() {
           </Reveal>
         </div>
 
-        <p className="mt-10 text-center text-sm text-bone/50">
+        <p className="mt-10 text-center text-sm text-bone/60">
           <Icon name="shield" className="me-1 inline size-4 text-gold" />
           תשלום מאובטח דרך חברת סליקה מורשית · פרטי האשראי לא נשמרים אצלנו
         </p>

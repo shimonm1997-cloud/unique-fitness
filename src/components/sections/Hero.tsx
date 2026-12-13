@@ -21,7 +21,7 @@ function Facts({ rating }: { rating: GoogleRating | null }) {
         {items.map((it, i) => (
           <li key={it.small} className={`px-5 py-6 md:px-10 md:py-8 ${i % 2 ? "border-r border-bone/10" : ""} ${i > 1 ? "border-t border-bone/10 md:border-t-0" : ""} ${i === 2 ? "md:border-r" : ""}`}>
             <p className={`display text-4xl md:text-5xl ${it.accent ? "text-gold" : ""}`}>{it.big}</p>
-            <p className="mt-2 text-sm font-light text-bone/55">{it.small}</p>
+            <p className="mt-2 text-sm font-light text-bone/65">{it.small}</p>
           </li>
         ))}
       </ul>

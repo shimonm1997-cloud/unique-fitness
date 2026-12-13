@@ -32,7 +32,7 @@ export function Method() {
             <div role="tablist" aria-label="שלבי השיטה" className={`mt-10 grid gap-4`} style={{ gridTemplateColumns: `repeat(${method.length}, minmax(0, 1fr))` }}>
               {method.map((m, k) => (
                 <button key={m.title} role="tab" aria-selected={k === i} onClick={() => setI(k)}
-                  className={`border-t-2 pt-3 text-start text-sm transition ${k === i ? "border-gold text-bone" : "border-bone/15 text-bone/45 hover:text-bone/80"}`}>
+                  className={`border-t-2 pt-3 text-start text-sm transition ${k === i ? "border-gold text-bone" : "border-bone/15 text-bone/60 hover:text-bone/80"}`}>
                   {m.title}
                 </button>
               ))}

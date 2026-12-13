@@ -94,7 +94,7 @@ export function JoinForm({ initialPlanId, options, cancelled }: { initialPlanId:
   }
 
   const err = (k: string) => fieldErrors[k]?.[0];
-  const input = "mt-1 h-12 w-full border-0 border-b border-bone/20 bg-transparent px-0 text-lg text-bone placeholder:text-bone/30 focus:border-gold focus:outline-none";
+  const input = "mt-1 h-12 w-full border-0 border-b border-bone/20 bg-transparent px-0 text-lg text-bone placeholder:text-bone/45 focus:border-gold focus:outline-none";
   const onFirstInput = () => { if (!started.current) { started.current = true; track("checkout_form_start", { plan: planId }); } };
 
   return (

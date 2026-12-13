@@ -8,7 +8,7 @@ import { MediaSlot } from "../ui/MediaSlot";
  */
 export function About() {
   return (
-    <section id="about" className="theme-light bg-coal md:grid md:grid-cols-2">
+    <section id="about" className="theme-light md:grid md:grid-cols-2">
       <div className="relative min-h-[80svh] md:order-last md:min-h-[100svh]">
         <MediaSlot item={media.aboutShimon} label="שמעון" />
       </div>
