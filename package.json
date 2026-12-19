@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "training:check": "tsx scripts/training-check.ts"
+    "training:check": "tsx scripts/training-check.ts",
+    "training:sheet": "tsx scripts/training-sheet.ts"
   },
   "dependencies": {
     "next": "16.5.1",
