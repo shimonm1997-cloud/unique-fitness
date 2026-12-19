@@ -10,7 +10,7 @@ export type Pattern = "squat" | "hinge" | "push" | "pull" | "core" | "isolation"
 export type Region =
   | "quads" | "glutes" | "hams" | "adductors" | "erectors"
   | "lats" | "upperBack" | "chest" | "delts" | "biceps" | "triceps"
-  | "core" | "grip";
+  | "core" | "grip" | "calves";
 
 /** 0 = לא מעורב · 1 = משני · 2 = משמעותי · 3 = מטרת התרגיל / עומס גבוה. */
 export type LocalLoad = Partial<Record<Region, 1 | 2 | 3>>;
@@ -80,7 +80,7 @@ export const STATIONS: Station[] = [
       { id: "s2-bb-ohp", name: "לחיצת כתפיים בעמידה במוט חופשי", pattern: "push", systemic: 4, local: { delts: 3, triceps: 2, core: 2, erectors: 1 } },
       { id: "s2-floor-press", name: "לחיצת רצפה במוט על תמיכות נמוכות", pattern: "push", systemic: 3, local: { chest: 2, triceps: 3, delts: 1 }, hardestAt: "shortened", notes: "טווח מקוצר, ידידותי לכתף, דגש יד אחורית" },
       { id: "s2-bar-pushup", name: "שכיבות סמיכה על מוט בגובה מתכוונן", pattern: "push", systemic: 2, local: { chest: 3, triceps: 2, delts: 1, core: 2 }, hardestAt: "lengthened", notes: "גובה המוט קובע את הקושי" },
-      { id: "s2-smith-calf", name: "הרמות עקבים בסמיט על צלחת", pattern: "isolation", systemic: 1, local: {} },
+      { id: "s2-smith-calf", name: "הרמות עקבים בסמיט על צלחת", pattern: "isolation", systemic: 1, local: { calves: 3 } },
       { id: "s2-smith-shrug", name: "הרמות כתפיים בסמיט", pattern: "isolation", systemic: 1, local: { upperBack: 2, grip: 2 } },
     ],
   },
@@ -93,7 +93,7 @@ export const STATIONS: Station[] = [
       { id: "s3-vsquat-reverse", name: "V-Squat הפוך (פנים למשענת)", pattern: "squat", systemic: 3, local: { glutes: 3, quads: 2, hams: 1, erectors: 1 }, hardestAt: "lengthened", notes: "יותר כפיפת ירך, דגש עכוז" },
       { id: "s3-vsquat-single", name: "V-Squat רגל אחת", pattern: "squat", systemic: 3, local: { quads: 3, glutes: 2 }, unilateral: true },
       { id: "s3-good-morning", name: "גוד מורנינג במכונה", pattern: "hinge", systemic: 3, local: { hams: 3, glutes: 2, erectors: 3 }, hardestAt: "lengthened" },
-      { id: "s3-calf", name: "הרמות עקבים ב-V-Squat", pattern: "isolation", systemic: 1, local: {} },
+      { id: "s3-calf", name: "הרמות עקבים במכונת V-Squat", pattern: "isolation", systemic: 1, local: { calves: 3 }, hardestAt: "lengthened" },
     ],
   },
   {

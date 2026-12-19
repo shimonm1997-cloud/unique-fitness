@@ -43,7 +43,12 @@ export function validateProgram(program: Program): Issue[] {
   const rows = program.rows;
 
   if (rows.length !== FORMAT.stations) err(`נדרשות ${FORMAT.stations} תחנות, יש ${rows.length}`);
-  rows.forEach((r, i) => { if (r.station !== i + 1) err(`שורה ${i + 1}: תחנה ${r.station} מחוץ לסדר`); });
+  if (rows[0]?.station !== program.start) err(`השורה הראשונה חייבת להיות תחנת הפתיחה ${program.start}`);
+  // סדר סבב בלבד: כל שורה היא התחנה הבאה במעגל, בלי קפיצה ובלי חזרה לאחור
+  rows.forEach((r, i) => {
+    const expected = ((program.start - 1 + i) % FORMAT.stations) + 1;
+    if (r.station !== expected) err(`שורה ${i + 1}: תחנה ${r.station} במקום ${expected}`);
+  });
 
   const resolved = rows.map((r) => {
     const found = exerciseById(r.exercise);
@@ -64,15 +69,27 @@ export function validateProgram(program: Program): Issue[] {
   if (count("pull") < 2) issues.push({ level: "warning", program: program.id, message: "פחות מ-2 תחנות משיכה" });
 
   // תחנות 5 ו-6 חולקות פולי זהה
-  const s5 = rows[4] && exerciseById(rows[4].exercise)?.exercise;
-  if (s5?.zone === "B" && resolved[5]) issues.push({ level: "warning", program: program.id, message: "פולי בתחנה 5 וגם בתחנה 6: לוודא שאין כפילות שריר" });
+  const at = (n: number) => { const i = rows.findIndex((r) => r.station === n); return i < 0 ? undefined : resolved[i]; };
+  if (at(5)?.zone === "B" && at(6)) issues.push({ level: "warning", program: program.id, message: "פולי בתחנה 5 וגם בתחנה 6: לוודא שאין כפילות שריר" });
 
   // הטבעת כולה, כולל 10→1
-  for (let i = 0; i < resolved.length; i++) {
-    const a = resolved[i], b = resolved[nextStation(i + 1) - 1];
-    if (a && b) issues.push(...adjacency(program, a, b, i + 1, nextStation(i + 1)));
+  for (let n = 1; n <= FORMAT.stations; n++) {
+    const a = at(n), b = at(nextStation(n));
+    if (a && b) issues.push(...adjacency(program, a, b, n, nextStation(n)));
   }
   return issues;
+}
+
+/** עומס על אותה תחנת פתיחה: כל תוכנית צריכה להתחיל בתחנה אחרת. */
+export function startCheck(programs: Program[]): Issue[] {
+  const seen = new Map<number, string>();
+  const out: Issue[] = [];
+  for (const p of programs) {
+    const other = seen.get(p.start);
+    if (other) out.push({ level: "error", program: p.id, message: `מתחילה באותה תחנה (${p.start}) כמו ${other}` });
+    seen.set(p.start, p.id);
+  }
+  return out;
 }
 
 /** חזרתיות בין תוכניות: תרגיל זהה בדיוק באותה תחנה. */
