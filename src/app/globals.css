@@ -106,3 +106,8 @@ body {
 .theme-light.glow-side, .theme-light .glow-side { background-image: none; }
 /* בכותרות גדולות: זהב המותג, מועמק בקצת כדי לעמוד ב-3:1 על הרקע הבהיר */
 .theme-light .display .text-gold, .theme-light .display.text-gold { color: #b07620; }
+
+/* הדפסת גיליונות מעמוד הניהול (תוכניות אימון) */
+@media print {
+  body { background: #fff; color: #000; }
+}

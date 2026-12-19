@@ -80,14 +80,12 @@ export function validateProgram(program: Program): Issue[] {
   return issues;
 }
 
-/** עומס על אותה תחנת פתיחה: כל תוכנית צריכה להתחיל בתחנה אחרת. */
+/** כל תוכנית צריכה להתחיל בתחנה אחרת. מסמן את כל התוכניות שחולקות תחנת פתיחה. */
 export function startCheck(programs: Program[]): Issue[] {
-  const seen = new Map<number, string>();
   const out: Issue[] = [];
   for (const p of programs) {
-    const other = seen.get(p.start);
-    if (other) out.push({ level: "error", program: p.id, message: `מתחילה באותה תחנה (${p.start}) כמו ${other}` });
-    seen.set(p.start, p.id);
+    const others = programs.filter((o) => o.id !== p.id && o.start === p.start).map((o) => o.id);
+    if (others.length) out.push({ level: "error", program: p.id, message: `תחנת פתיחה ${p.start} משותפת עם ${others.join(", ")}` });
   }
   return out;
 }

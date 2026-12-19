@@ -1,7 +1,8 @@
 /** מייצר דף HTML לתצוגת התוכניות מתוך הנתונים: npm run training:sheet */
 import { writeFileSync } from "node:fs";
 import { PROGRAMS, type Program, type ProgramRow } from "../src/training/programs";
-import { STATIONS, type Exercise, type Pattern, type Region } from "../src/training/stations";
+import { STATIONS, type Pattern } from "../src/training/stations";
+import { FORMAT_LABEL, PATTERN_LABEL, friendlyIssue, musclesOf, restLabel } from "../src/training/labels";
 import { crossCheck, exerciseById, validateProgram } from "../src/training/validate";
 
 const esc = (s: string) =>
@@ -9,20 +10,14 @@ const esc = (s: string) =>
     // טווחי מספרים נשארים בכיוון קריאה תקין בתוך טקסט עברי
     .replace(/\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+)+(?:°)?/g, (m) => `<span dir="ltr">${m}</span>`);
 
-const PATTERN: Record<Pattern, string> = { squat: "Squat", hinge: "Hinge", push: "Push", pull: "Pull", core: "ליבה", isolation: "מבודד" };
-const REGION: Record<Region, string> = {
-  quads: "ארבע ראשי", glutes: "עכוז", hams: "משתלבים", adductors: "מקרבים", erectors: "זוקפי גב",
-  lats: "רחב גבי", upperBack: "גב עליון", chest: "חזה", delts: "כתפיים", biceps: "דו-ראשי", triceps: "תלת-ראשי",
-  core: "בטן", grip: "אחיזה", calves: "שוקיים",
-};
-const muscles = (e: Exercise) =>
-  (Object.entries(e.local) as [Region, number][]).filter(([r, v]) => v >= 2 && r !== "grip").sort((a, b) => b[1] - a[1]).map(([r]) => REGION[r]).join(", ");
-const sets = (r: ProgramRow) => ({ straight3: "3", ramp3: "3 עולים", uni2: "2 לכל צד" })[r.format];
-const rest = (r: ProgramRow) => (r.format === "uni2" ? "60 שנ׳ אחרי שני הצדדים" : "60 שנ׳");
+const PATTERN = PATTERN_LABEL;
+const muscles = musclesOf;
+const sets = (r: ProgramRow) => FORMAT_LABEL[r.format];
+const rest = restLabel;
 
 const tag = (p: Pattern) => `<span class="tag ${p}">${PATTERN[p]}</span>`;
 const ex = (id: string) => exerciseById(id)!.exercise;
-const friendly = (m: string) => m.replace(/על (\w+)/g, (_, r: string) => `על ${REGION[r as Region] ?? r}`);
+const friendly = friendlyIssue;
 
 const SECTIONS: [keyof Program["analysis"], string][] = [
   ["exercises", "למה נבחרו התרגילים"], ["order", "למה הסדר הזה"], ["fatigue", "ניהול עייפות"],
