@@ -100,7 +100,7 @@ export const STATIONS: Station[] = [
     number: 4,
     name: "מכונת פשיטת ירך",
     exercises: [
-      { id: "s4-hip-ext", name: "פשיטת ירך במכונה", pattern: "hinge", systemic: 1, local: { glutes: 3, hams: 1 }, notes: "פשיטת ירך מבודדת, כמעט ללא זוקפים. חד/דו-צדדי: לאישור" },
+      { id: "s4-hip-ext", name: "פשיטת ירך במכונה", pattern: "hinge", systemic: 1, local: { glutes: 3, hams: 1 }, unilateral: true, notes: "פשיטת ירך מבודדת, רגל-רגל, כמעט ללא זוקפים" },
     ],
   },
   {
@@ -129,20 +129,20 @@ export const STATIONS: Station[] = [
     number: 6,
     name: "פולי מתכוונן",
     exercises: [
-      { id: "s6-pull-through", name: "פול-תרו בפולי נמוך", pattern: "hinge", systemic: 2, local: { glutes: 2, hams: 2, erectors: 1 }, hardestAt: "lengthened", notes: "ציר ירך בעומס מערכתי נמוך" },
+      { id: "s6-pull-through", name: "פול-תרו בפולי נמוך עם חבל", pattern: "hinge", systemic: 2, local: { glutes: 2, hams: 2, erectors: 1 }, hardestAt: "lengthened", notes: "ציר ירך בעומס מערכתי נמוך" },
       { id: "s6-kneel-pulldown", name: "משיכה ביד אחת בכריעה חצי, פולי גבוה", pattern: "pull", systemic: 1, local: { lats: 3, core: 1 }, unilateral: true, hardestAt: "lengthened" },
       { id: "s6-standing-row", name: "חתירה ביד אחת בעמידה, פולי בגובה החזה", pattern: "pull", systemic: 2, local: { lats: 2, upperBack: 2, core: 2 }, unilateral: true },
       { id: "s6-cable-press", name: "לחיצת חזה ביד אחת בעמידה מפוסקת", pattern: "push", systemic: 2, local: { chest: 2, delts: 1, triceps: 1, core: 2 }, unilateral: true, notes: "גם אנטי-רוטציה" },
       { id: "s6-cable-fly", name: "פרפר ביד אחת בפולי (גבוה↘נמוך / נמוך↗גבוה)", pattern: "isolation", systemic: 1, local: { chest: 3 }, unilateral: true },
       { id: "s6-cable-lateral", name: "הרחקה לצד בפולי נמוך", pattern: "isolation", systemic: 1, local: { delts: 3 }, unilateral: true, hardestAt: "lengthened", notes: "התנגדות בתחתית הטווח, משלים להרחקה עם משקולות" },
       { id: "s6-cable-y-raise", name: "Y-Raise ביד אחת", pattern: "isolation", systemic: 1, local: { delts: 2, upperBack: 2 }, unilateral: true },
-      { id: "s6-face-pull", name: "פייס-פול", pattern: "pull", systemic: 1, local: { upperBack: 2, delts: 2 }, unconfirmed: true, notes: "דורש חבל: לאישור" },
+      { id: "s6-face-pull", name: "פייס-פול", pattern: "pull", systemic: 1, local: { upperBack: 2, delts: 2 }, notes: "עם חבל" },
       { id: "s6-cable-curl", name: "כפיפת מרפקים בפולי נמוך", pattern: "isolation", systemic: 1, local: { biceps: 3 } },
       { id: "s6-oh-tri", name: "פשיטת מרפקים מעל הראש בפולי", pattern: "isolation", systemic: 1, local: { triceps: 3 }, hardestAt: "lengthened" },
       { id: "s6-pushdown", name: "פשיטת מרפקים בפולי עליון", pattern: "isolation", systemic: 1, local: { triceps: 3 }, hardestAt: "shortened" },
       { id: "s6-pallof", name: "פאלוף פרס", pattern: "core", systemic: 1, local: { core: 3 } },
       { id: "s6-woodchop", name: "חוטב עצים בפולי", pattern: "core", systemic: 1, local: { core: 3 } },
-      { id: "s6-cable-crunch", name: "כפיפות בטן בכריעה בפולי", pattern: "core", systemic: 1, local: { core: 3 }, unconfirmed: true, notes: "נוח עם חבל" },
+      { id: "s6-cable-crunch", name: "כפיפות בטן בכריעה בפולי", pattern: "core", systemic: 1, local: { core: 3 }, notes: "עם חבל" },
     ],
   },
   {
@@ -172,7 +172,7 @@ export const STATIONS: Station[] = [
       { id: "s9-back-ext-spinal", name: "פשיטת גו בספסל רומי, דגש זוקפים", pattern: "hinge", systemic: 2, local: { erectors: 3, glutes: 1 } },
       { id: "s9-knee-raise", zone: "B", name: "הרמות ברכיים במקבילים", pattern: "core", systemic: 1, local: { core: 3 } },
       { id: "s9-leg-raise", zone: "B", name: "הרמות רגליים ישרות במקבילים", pattern: "core", systemic: 1, local: { core: 3 } },
-      { id: "s9-dips", zone: "B", name: "מקבילים (דיפס)", pattern: "push", systemic: 3, local: { chest: 3, triceps: 3, delts: 2 }, unconfirmed: true, notes: "רק אם המתקן מאפשר תמיכה ויציאה לדיפס: לאישור" },
+      { id: "s9-dips", zone: "B", name: "מקבילים (דיפס)", pattern: "push", systemic: 3, local: { chest: 3, triceps: 3, delts: 2 }, notes: "מי שלא מסוגל: שליליות 4–5 שנ׳ או טווח חלקי" },
     ],
   },
   {
