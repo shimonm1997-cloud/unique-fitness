@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { listOrders, ordersEnabled, type OrderStatus } from "@/lib/server/orders";
 import { formatILS } from "@/lib/pricing";
+import { AdminNav } from "./AdminNav";
 
 export const metadata: Metadata = { title: "ניהול", robots: { index: false, follow: false } };
 
@@ -11,7 +12,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const sp = await searchParams;
   const status = (typeof sp.status === "string" ? sp.status : undefined) as OrderStatus | undefined;
   if (!ordersEnabled()) {
-    return <main className="p-10"><h1 className="text-2xl font-bold">ניהול</h1><p className="mt-4 text-mute">מסד הנתונים לא מחובר (DATABASE_URL). אין עסקאות להצגה.</p></main>;
+    return <main className="p-10"><AdminNav current="orders" /><h1 className="text-2xl font-bold">ניהול</h1><p className="mt-4 text-mute">מסד הנתונים לא מחובר (DATABASE_URL). אין עסקאות להצגה.</p></main>;
   }
   const orders = await listOrders(status);
   const all = status ? await listOrders() : orders;
@@ -22,6 +23,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
 
   return (
     <main className="mx-auto max-w-7xl p-6 md:p-10">
+      <AdminNav current="orders" />
       <h1 className="text-3xl font-black">ניהול – רכישות ולידים</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-4">
         {[["רכישות", paid.length], ["הכנסות", formatILS(revenue)], ["לא הושלמו (נטישה)", pending.length], ["השלמת תשלום", `${conv}%`]].map(([l, v]) => (

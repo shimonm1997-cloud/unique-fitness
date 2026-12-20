@@ -35,6 +35,17 @@ UTM / fbclid / gclid נשמרים מהכניסה ונכתבים להזמנה. Co
 ## ניהול
 `/admin` (Basic Auth: `ADMIN_USER` / `ADMIN_PASSWORD`) – רכישות, הכנסות, עסקאות שלא הושלמו, מקור לכל רכישה.
 
+### תוכניות אימון – `/admin/training`
+עורך לתוכניות Full Body של הסטודיו (10 תחנות בסבב קבוע) עם בקרת איכות שרצה על כל שינוי: סדר סבב מתחנת הפתיחה, ישימות ציוד, זמן בתחנה, ארבע תבניות התנועה, עייפות בתחנות סמוכות (כולל 10→1), תחנות פתיחה שונות וחזרתיות בין תוכניות. תוכנית עם שגיאה לא נשמרת (נבדק גם בשרת). כפתור "הדפסה" מפיק גיליון נקי לתלייה.
+| מה | קובץ |
+|---|---|
+| מפת תחנות ותרגילים (עומס מערכתי ומקומי) | `src/training/stations.ts` · מסמך: `docs/training/station-map.md` |
+| תוכניות ברירת מחדל + ניתוח מקצועי | `src/training/programs.ts` |
+| כללי בקרת האיכות | `src/training/validate.ts` |
+| שמירה | טבלת `training_programs` (`db/schema.sql`). בלי מסד – טיוטות בדפדפן בלבד |
+
+`npm run training:check` – בדיקת התוכניות מהטרמינל. `npm run training:sheet` – דף HTML סטטי של התוכניות (`docs/training/programs.html`).
+
 ## הרצה
 ```bash
 cp .env.example .env.local   # למלא ערכים
