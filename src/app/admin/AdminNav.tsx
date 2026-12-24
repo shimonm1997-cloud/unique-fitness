@@ -1,7 +1,4 @@
-const links = [
-  { id: "orders", href: "/admin", label: "רכישות ולידים" },
-  { id: "training", href: "/admin/training", label: "תוכניות אימון" },
-] as const;
+const links = [{ id: "training", href: "/admin/training", label: "תוכניות אימון" }] as const;
 
 export function AdminNav({ current }: { current: (typeof links)[number]["id"] }) {
   return (
