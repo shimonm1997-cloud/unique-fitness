@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-/* צבעי המותג לאזור הניהול. --color-gold נדגם מהלוגו המקורי (#C2852C). */
+/*
+ * שפת המותג: פחם חם + זהב. --color-gold נדגם מהלוגו המקורי (#C2852C).
+ * הכהים נוטים מעט לחום (לא שחור שטוח), כדי שהזהב ייראה עשיר ולא צעקני.
+ */
 @theme {
   --color-ink: #0e0d0b;
   --color-coal: #171512;
@@ -10,22 +13,81 @@
   --color-mute: #a69e92;
   --color-gold: #c2852c;
   --color-gold-hi: #dca457;
+  --color-gold-lo: #8c5e12;
 
   --font-sans: var(--font-heebo), system-ui, sans-serif;
+  /* כותרות: Karantina (עברית דחוסה). מספרים ולטינית: Oswald. גוף: Heebo. */
+  --font-display: var(--font-karantina), var(--font-heebo), sans-serif;
   --font-num: var(--font-oswald), var(--font-heebo), sans-serif;
+
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
 :root { color-scheme: dark; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 body {
   background: var(--color-ink);
   color: var(--color-bone);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection { background: var(--color-gold); color: var(--color-ink); }
 
-:focus-visible { outline: 2px solid var(--color-gold-hi); outline-offset: 3px; }
+:focus-visible {
+  outline: 2px solid var(--color-gold-hi);
+  outline-offset: 3px;
+}
+
+.text-gold-grad { color: var(--color-gold); }
+
+.bg-gold-grad { background: var(--color-gold); }
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* חשיפה עדינה בגלילה (מופעל ע"י Reveal) */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* כותרת תצוגה: דחוסה, צפופה, בלי ריווח אותיות בעברית */
+.display { font-family: var(--font-display); font-weight: 700; line-height: .86; letter-spacing: 0; }
+.hairline { border-color: rgb(255 255 255 / .1); }
+
+/* טקסט מתאר (ספרות ענק / סימני מים) */
+.outline-gold { color: transparent; -webkit-text-stroke: 1.5px var(--color-gold); }
+.outline-faint { color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .09); }
+
+/* זוהר זהב עדין ברקע אזור */
+.glow-top { background-image: radial-gradient(ellipse 70% 55% at 50% 0%, rgb(194 133 44 / .10), transparent 70%); }
+.glow-side { background-image: radial-gradient(ellipse 60% 70% at 85% 40%, rgb(194 133 44 / .10), transparent 70%); }
+
+/* משטח מוגבה בגוון חם — לקצב בין אזורים כהים רצופים */
+.surface { background-color: var(--color-coal); }
+
+/* סמל הפניקס כסימן מים */
+.phoenix-mark { background: url("/brand/mark.png") center / contain no-repeat; }
+
+/* מסגרת זהב עדינה לכרטיס נבחר */
+.ring-gold { box-shadow: inset 0 0 0 1px var(--color-gold); }
 
 /* הדפסת גיליונות מעמוד הניהול (תוכניות אימון) */
 @media print {
