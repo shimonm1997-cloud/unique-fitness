@@ -1,11 +1,15 @@
+import type { ReactNode } from "react";
+import { logout } from "./login/actions";
+
 const links = [
+  { id: "coaches", href: "/admin/coaches", label: "צוות ושאלונים" },
   { id: "site", href: "/admin/site", label: "תוכן ומחירים" },
   { id: "training", href: "/admin/training", label: "תוכניות אימון" },
 ] as const;
 
-export function AdminNav({ current }: { current: (typeof links)[number]["id"] }) {
+export function AdminNav({ current, children }: { current: (typeof links)[number]["id"]; children?: ReactNode }) {
   return (
-    <nav className="mb-6 flex flex-wrap gap-2 text-sm print:hidden" aria-label="ניהול">
+    <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm print:hidden" aria-label="ניהול">
       {links.map((l) => (
         <a
           key={l.id}
@@ -16,6 +20,12 @@ export function AdminNav({ current }: { current: (typeof links)[number]["id"] })
           {l.label}
         </a>
       ))}
+      <div className="ms-auto flex items-center gap-2">
+        {children}
+        <form action={logout}>
+          <button className="px-3 py-2 text-bone/75 hover:text-gold-hi">יציאה</button>
+        </form>
+      </div>
     </nav>
   );
 }

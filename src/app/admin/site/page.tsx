@@ -9,7 +9,7 @@ import { SiteEditor } from "./SiteEditor";
 
 export const metadata: Metadata = { title: "תוכן ומחירים", robots: { index: false, follow: false } };
 
-/** מוגן ב-Basic Auth דרך src/proxy.ts, ופעולות השמירה בודקות הרשאה בעצמן. */
+/** מוגן בכניסת מנהל דרך src/proxy.ts, ופעולות השמירה בודקות הרשאה בעצמן. */
 export default async function SiteAdmin() {
   await connection();
   const { content, edited } = await getSiteContentForAdmin();

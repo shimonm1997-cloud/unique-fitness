@@ -1,17 +1,12 @@
 "use server";
 
-import { headers } from "next/headers";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { isAdminAuthorized } from "@/lib/admin-auth";
+import { isAdmin } from "@/lib/server/admin-session";
 import { SECTION_KEYS, sectionSchemas, type SectionKey } from "@/catalog/schema";
 import { getSiteContentForAdmin, resetSection, saveSection, siteContentStorageEnabled, SITE_CONTENT_TAG } from "@/lib/server/site-content";
 
 export type FieldError = { path: string; message: string };
 export type SaveResult = { ok: true; updatedAt: string } | { ok: false; error: string; fields?: FieldError[] };
-
-async function authorized() {
-  return isAdminAuthorized((await headers()).get("authorization"));
-}
 
 const isKey = (k: unknown): k is SectionKey => typeof k === "string" && (SECTION_KEYS as string[]).includes(k);
 
@@ -22,7 +17,7 @@ function refresh() {
 
 /** שמירת אזור אחד, רק אחרי בדיקת תקינות בשרת. */
 export async function saveSiteSection(key: unknown, data: unknown): Promise<SaveResult> {
-  if (!(await authorized())) return { ok: false, error: "אין הרשאה" };
+  if (!(await isAdmin())) return { ok: false, error: "אין הרשאה" };
   if (!isKey(key)) return { ok: false, error: "אזור לא מוכר" };
   if (!siteContentStorageEnabled()) return { ok: false, error: "מסד הנתונים לא מחובר (DATABASE_URL). אי אפשר לשמור שינויים." };
 
@@ -50,7 +45,7 @@ export async function saveSiteSection(key: unknown, data: unknown): Promise<Save
 
 /** מחזיר אזור לברירת המחדל שבקוד. */
 export async function resetSiteSection(key: unknown): Promise<SaveResult> {
-  if (!(await authorized())) return { ok: false, error: "אין הרשאה" };
+  if (!(await isAdmin())) return { ok: false, error: "אין הרשאה" };
   if (!isKey(key)) return { ok: false, error: "אזור לא מוכר" };
   if (!siteContentStorageEnabled()) return { ok: false, error: "מסד הנתונים לא מחובר (DATABASE_URL)." };
   await resetSection(key);

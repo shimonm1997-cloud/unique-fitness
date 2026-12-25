@@ -7,7 +7,7 @@ import { TrainingStudio } from "./TrainingStudio";
 
 export const metadata: Metadata = { title: "תוכניות אימון", robots: { index: false, follow: false } };
 
-/** מוגן ב-Basic Auth דרך src/proxy.ts. */
+/** מוגן בכניסת מנהל דרך src/proxy.ts. */
 export default async function TrainingAdmin() {
   await connection();
   const { programs, saved } = await listPrograms();

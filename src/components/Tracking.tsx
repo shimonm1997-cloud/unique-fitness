@@ -1,6 +1,7 @@
 "use client";
 import Script from "next/script";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { captureUtm } from "@/lib/analytics";
 
@@ -16,6 +17,12 @@ const KEY = "uf_consent";
  * עם GTM: מומלץ להגדיר את GA4 ואת Ads בתוך GTM ולהשאיר את NEXT_PUBLIC_GA4_ID ריק, כדי לא לספור פעמיים.
  */
 export function Tracking() {
+  // השאלון האישי (טוקן בכתובת) ואזור הניהול: בלי שום כלי מדידה או צד שלישי.
+  const path = usePathname();
+  return /^\/(q|admin)(\/|$)/.test(path) ? null : <TrackingScripts />;
+}
+
+function TrackingScripts() {
   const [consent, setConsent] = useState<"granted" | "denied" | null>(null);
   const anyTracking = Boolean(GTM || GA4 || ADS || PIXEL);
 

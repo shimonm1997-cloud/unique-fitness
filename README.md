@@ -14,11 +14,28 @@ Next.js 16 · TypeScript · Tailwind 4 · PostgreSQL. עברית RTL, mobile-fir
 | חישוב מחיר: מחיר במקום, הנחת אתר, מבצעים, סה״כ לתקופה | `src/catalog/pricing.ts` |
 | טעינה מהמסד + מטמון | `src/lib/server/site-content.ts` (טבלת `site_content`) |
 
-## ניהול – `/admin` (Basic Auth: `ADMIN_USER` / `ADMIN_PASSWORD`)
+## ניהול – `/admin` (כניסה עם `ADMIN_USER` / `ADMIN_PASSWORD`)
+- `/admin/coaches` – **צוות ושאלונים** (למטה).
 - `/admin/site` – **תוכן ומחירים**: מסלולים ומחירים, הנחת אתר, מבצעים (עם תאריכים), קישורי רכישה ב-Arbox לכל מסלול ומתחם + מתג הפעלה, כל הטקסטים, תמונות וסרטונים, המלצות (מוצגות רק עם אישור פרסום), שאלות ותשובות. כל שמירה נבדקת בשרת ומעדכנת את האתר מיד.
 - `/admin/training` – תוכניות אימון (למטה).
 
-בלי `ADMIN_PASSWORD` האזור חסום לגמרי. פעולות השמירה בודקות הרשאה גם בעצמן (לא רק ה-proxy). בלי `DATABASE_URL` – הממשק לקריאה בלבד והאתר עובד מברירות המחדל.
+עמוד כניסה `/admin/login`, session חתום ל-7 ימים, וחסימה ל-15 דקות אחרי 8 ניסיונות כושלים. החלפת הסיסמה מנתקת את כל החיבורים. בלי `ADMIN_PASSWORD` (או `ADMIN_PASSWORD_HASH`) האזור חסום לגמרי. פעולות השמירה בודקות הרשאה גם בעצמן (לא רק ה-proxy). בלי `DATABASE_URL` – הממשק לקריאה בלבד והאתר עובד מברירות המחדל.
+
+## שאלוני צוות המאמנים – `/admin/coaches` ו-`/q/<token>`
+מוסיפים מאמן בדשבורד, נוצר קישור אישי, המאמן ממלא בלי חשבון, והתשובות מופיעות בדשבורד עם התראה ומייל.
+| מה | קובץ |
+|---|---|
+| נוסח השאלות | `src/questionnaire/questions.ts` |
+| מבנה התשובות ובדיקתן (טופס + שרת) | `src/questionnaire/answers.ts` |
+| מאמנים, סבבי מילוי, שליחה | `src/lib/server/coaches.ts` |
+| התראות ומייל (Resend) | `src/lib/server/notifications.ts`, `email.ts` |
+| PDF / Excel / CSV | `src/lib/server/coach-pdf.ts`, `coach-report.ts` |
+| טבלאות `coaches`, `questionnaires`, `notifications` | `db/schema.sql` |
+
+- **שליחה חד-פעמית**: אחרי שליחה הקישור נעול. "פתיחה מחדש" יוצרת סבב חדש עם אותו קישור, והתשובות הקודמות נשמרות.
+- **מייל**: נשלח רק אחרי שהתשובות וההתראה נשמרו יחד בטרנזקציה. התראה אחת לכל השלמה (unique במסד) + Idempotency-Key מול Resend = בלי כפילויות. כשל מתועד ומוצג בפעמון עם "ניסיון נוסף", וגם מנוסה שוב לבד כשהדשבורד נפתח.
+- **"נפתח"** נרשם מהדפדפן של המאמן, ולא מתצוגה מקדימה של וואטסאפ.
+- **פרטיות**: בעמודי השאלון והניהול לא נטענים כלי מדידה. RLS פעיל בלי policies: גישה רק דרך השרת.
 
 ## רכישה – CheckoutProvider
 האתר לא סולק ולא שומר פרטי אשראי. התשלום מתבצע בעמוד של Arbox (Pelecard / ישראכרט).
@@ -50,6 +67,7 @@ GTM / GA4 / Google Ads / Meta Pixel – נטענים רק כשיש מזהה ב-e
 ## הרצה
 ```bash
 cp .env.example .env.local   # למלא ערכים
-psql "$DATABASE_URL" -f db/schema.sql
-npm install && npm run dev
+npm install
+npm run db:migrate             # יוצר/מעדכן טבלאות; ב-Vercel רץ לבד בכל build
+npm run dev
 ```
