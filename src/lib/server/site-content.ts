@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { unstable_cache } from "next/cache";
 import { defaultContent } from "@/catalog/defaults";
 import { SECTION_KEYS, sectionSchemas, type SectionKey, type SiteContent } from "@/catalog/schema";
@@ -46,7 +47,9 @@ async function build(): Promise<{ content: SiteContent; edited: Partial<Record<S
   return { content, edited };
 }
 
-const cached = unstable_cache(build, ["site-content-v1"], { tags: [SITE_CONTENT_TAG], revalidate: 3600 });
+/** מפתח המטמון תלוי בברירות המחדל: שינוי בקוד (מבנה או תוכן) לא יגיש תוכן ישן מגרסה קודמת. */
+const CONTENT_VERSION = createHash("sha1").update(JSON.stringify(defaultContent)).digest("hex").slice(0, 12);
+const cached = unstable_cache(build, ["site-content", CONTENT_VERSION], { tags: [SITE_CONTENT_TAG], revalidate: 3600 });
 
 export async function getSiteContent(): Promise<SiteContent> {
   return (await cached()).content;

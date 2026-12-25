@@ -151,6 +151,8 @@ export const copySchema = z.object({
   about: z.object({ title: required(80), people: z.array(personSchema).max(3) }),
   plansIntro: z.object({ title: required(80), sub: text(300), trust: text(200) }),
   finalCta: z.object({ title: required(80), titleAccent: text(60), sub: text(300) }),
+  /** אזור סרט התדמית. */
+  film: z.object({ eyebrow: text(60), title: text(80), sub: text(300) }).default({ eyebrow: "", title: "", sub: "" }),
 });
 export type Copy = z.infer<typeof copySchema>;
 
@@ -182,10 +184,16 @@ export const faqSchema = z.array(faqItemSchema).max(40);
 
 export const mediaSchema = z.object({
   hero: z.object({ men: mediaItemSchema, women: mediaItemSchema }),
-  method: mediaItemSchema,
+  /** תמונת השיטה לכל מתחם. (פורמט ישן – פריט אחד – מוחל על שניהם.) */
+  method: z.preprocess(
+    (v) => (v === null || (typeof v === "object" && v !== null && "kind" in v) ? { men: v, women: v } : v),
+    z.object({ men: mediaItemSchema, women: mediaItemSchema }),
+  ),
   compound: z.object({ men: mediaItemSchema, women: mediaItemSchema }),
   about: mediaItemSchema,
   finalCta: mediaItemSchema,
+  /** סרט תדמית: לרוחב למחשב, לאורך למובייל (נבחר לפי המסך). ריק = האזור מוסתר. */
+  film: z.object({ desktop: mediaItemSchema, mobile: mediaItemSchema }).default({ desktop: null, mobile: null }),
   gallery: z.object({ men: z.array(galleryItemSchema).max(12), women: z.array(galleryItemSchema).max(12) }),
 });
 export type Media = z.infer<typeof mediaSchema>;

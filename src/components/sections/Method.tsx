@@ -18,7 +18,7 @@ export function Method() {
   return (
     <section id="method" className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10 md:right-auto md:w-1/2">
-        <MediaSlot item={content.media.method} label="השיטה – אימון" />
+        <MediaSlot key={audience} item={content.media.method[audience]} label="השיטה – אימון" sizes="(max-width:768px) 180vw, 90vw" />
         <div className="absolute inset-0 bg-ink/75 md:bg-transparent md:bg-gradient-to-l md:from-ink md:via-ink/20 md:to-transparent" />
       </div>
       <div className="mx-auto flex max-w-[1400px] justify-start px-5 py-28 md:px-10 md:py-40">

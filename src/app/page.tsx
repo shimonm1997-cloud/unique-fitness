@@ -1,5 +1,6 @@
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
+import { Film } from "@/components/sections/Film";
 import { Why } from "@/components/sections/Why";
 import { Brand } from "@/components/sections/Brand";
 import { Method } from "@/components/sections/Method";
@@ -28,6 +29,7 @@ export default async function Home() {
       <Header />
       <main id="main">
         <Hero rating={rating} />
+        <Film />
         <Why />
         <Brand />
         <Method />

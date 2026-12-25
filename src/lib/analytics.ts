@@ -6,7 +6,7 @@
  *
  * אירועי המשפך:
  *   select_audience · view_compound · view_plans · select_plan · begin_checkout (עמוד הבחירה)
- *   checkout_click (מעבר ל-Arbox) · checkout_pending_contact (מצב הכנה → וואטסאפ) · checkout_return (עמוד תודה)
+ *   checkout_click (מעבר ל-Arbox) · checkout_pending_contact (מצב הכנה → וואטסאפ) · checkout_return, video_play, video_complete (עמוד תודה)
  *   quiz_start / quiz_answer / quiz_complete · cta_click · whatsapp_click
  *
  * purchase לא נשלח מהדפדפן: חזרה לעמוד התודה אינה הוכחה לתשלום.

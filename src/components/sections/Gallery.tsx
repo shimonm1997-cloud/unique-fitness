@@ -27,7 +27,7 @@ export function Gallery() {
         )}
       </div>
       {photos.length > 0 && (
-        <Reveal className="grid grid-cols-2 gap-1 md:grid-cols-4" key={audience}>
+        <Reveal className={`grid grid-cols-2 gap-1 ${photos.length % 3 === 0 && photos.length % 4 !== 0 ? "md:grid-cols-3" : "md:grid-cols-4"}`} key={audience}>
           {photos.map((g) => (
             <div key={g.src} className="relative aspect-[3/4] overflow-hidden">
               <Image src={g.src} alt={g.alt} fill sizes="(max-width:768px) 50vw, 25vw" unoptimized={g.src.startsWith("https://")}

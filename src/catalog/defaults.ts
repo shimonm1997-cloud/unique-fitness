@@ -181,6 +181,11 @@ export const defaultContent: SiteContent = {
         { name: "גלית", role: "אחראית על השירות וההצטרפות", text: "הכתובת שלכם לכל שאלה – מההצטרפות ועד שהאימונים הופכים לשגרה." },
       ],
     },
+    film: {
+      eyebrow: "הכירו את יוניק",
+      title: "דקה וחצי איתנו.",
+      sub: "גלית ושמעון מספרים איך זה עובד: שני מתחמים בהפרדה מלאה, קבוצות קטנות, תוכנית אישית ואפליקציה שמלווה אתכם משבוע לשבוע.",
+    },
     plansIntro: {
       title: "המסלולים של יוניק.",
       sub: "ברכישה באתר: {discount}% הנחה על כל מסלול לעומת רכישה במקום. בלי לחכות לשיחה.",
@@ -211,23 +216,37 @@ export const defaultContent: SiteContent = {
   media: {
     hero: {
       men: { kind: "image", src: "/media/studio-35.webp", alt: "שמעון מיארה במתחם יוניק מחזיק צלחות משקל", position: "50% 25%" },
-      women: null,
+      women: { kind: "image", src: "/media/galit-women-compound.webp", alt: "גלית מיארה במתחם הנשים של יוניק", position: "24% 30%" },
     },
-    method: { kind: "image", src: "/media/studio-39.webp", alt: "שמעון מיארה באימון כוח עם משקולות יד", position: "50% 30%" },
+    method: {
+      men: { kind: "image", src: "/media/studio-39.webp", alt: "שמעון מיארה באימון כוח עם משקולות יד", position: "50% 30%" },
+      women: { kind: "image", src: "/media/galit-dumbbells.webp", alt: "גלית מיארה באימון כוח עם משקולות יד", position: "62% 40%" },
+    },
     compound: {
       men: { kind: "image", src: "/media/studio-53.webp", alt: "סקוואט עם מוט במתקן כוח במתחם הגברים", position: "50% 40%" },
-      women: null,
+      women: { kind: "image", src: "/media/galit-dumbbell-row.webp", alt: "גלית מיארה באימון כוח עם משקולות יד במתחם הנשים", position: "60% 40%" },
     },
-    about: { kind: "image", src: "/media/studio-48.webp", alt: "שמעון מיארה, מאמן ומייסד יוניק, באימון כבלים", position: "50% 24%" },
+    about: { kind: "image", src: "/media/team-galit-shimon-portrait.webp", alt: "גלית ושמעון מיארה, הבעלים של יוניק", position: "50% 30%" },
     finalCta: { kind: "image", src: "/media/studio-44.webp", alt: "", position: "50% 40%" },
+    film: {
+      desktop: { kind: "video", src: "/media/film-desktop.mp4", poster: "/media/film-poster.webp", alt: "סרט תדמית: גלית ושמעון מציגים את יוניק" },
+      mobile: { kind: "video", src: "/media/film-mobile.mp4", poster: "/media/film-poster-mobile.webp", alt: "סרט תדמית: גלית ושמעון מציגים את יוניק" },
+    },
     gallery: {
       men: [
         { src: "/media/studio-53.webp", alt: "סקוואט עם מוט במתקן כוח", position: "50% 40%" },
         { src: "/media/studio-38.webp", alt: "דדליפט רומני עם מוט", position: "55% 50%" },
         { src: "/media/studio-48.webp", alt: "תרגיל כבל במתחם", position: "45% 35%" },
         { src: "/media/studio-44.webp", alt: "לחיצת חזה בשיפוע עם משקולות יד, אור יום", position: "50% 45%" },
+        { src: "/media/shimon-cable.webp", alt: "תרגיל כבל במכונת כוח", position: "55% 40%" },
+        { src: "/media/shimon-curl.webp", alt: "כפיפת מרפקים עם משקולת יד", position: "40% 35%" },
       ],
-      women: [],
+      women: [
+        { src: "/media/galit-dumbbell-row.webp", alt: "חתירה עם משקולות יד במתחם הנשים", position: "60% 40%" },
+        { src: "/media/galit-back-extension.webp", alt: "פשיטת גב במכונה", position: "40% 50%" },
+        { src: "/media/galit-rdl.webp", alt: "דדליפט רומני עם משקולות יד", position: "65% 45%" },
+        { src: "/media/galit-women-compound-2.webp", alt: "מתחם הנשים של יוניק", position: "45% 35%" },
+      ],
     },
   },
 };

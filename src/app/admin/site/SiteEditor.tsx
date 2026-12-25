@@ -345,6 +345,13 @@ function CopyTab({ draft, update }: TabProps) {
         <ListEditor items={c.about.people} max={3} addLabel="אדם" onChange={(people) => set((x) => ({ ...x, about: { ...x.about, people } }))} create={() => ({ name: "", role: "", text: "" })} title={(p) => p.name || "חדש"}
           render={(p, s) => (<><div className="grid gap-4 md:grid-cols-2"><Text label="שם" value={p.name} onChange={(name) => s({ ...p, name })} /><Text label="תפקיד" value={p.role} onChange={(role) => s({ ...p, role })} /></div><Area label="טקסט" rows={4} value={p.text} onChange={(text) => s({ ...p, text })} /></>)} />
       </Section>
+      <Section title="אזור סרט התדמית">
+        <div className="grid gap-4 md:grid-cols-2">
+          <Text label="שורה עליונה" value={c.film.eyebrow} onChange={(eyebrow) => set((x) => ({ ...x, film: { ...x.film, eyebrow } }))} />
+          <Text label="כותרת" value={c.film.title} onChange={(title) => set((x) => ({ ...x, film: { ...x.film, title } }))} />
+        </div>
+        <Area label="טקסט" value={c.film.sub} onChange={(sub) => set((x) => ({ ...x, film: { ...x.film, sub } }))} />
+      </Section>
       <Section title="פתיח המסלולים">
         <Text label="כותרת" value={c.plansIntro.title} onChange={(title) => set((x) => ({ ...x, plansIntro: { ...x.plansIntro, title } }))} />
         <Area label="טקסט" value={c.plansIntro.sub} onChange={(sub) => set((x) => ({ ...x, plansIntro: { ...x.plansIntro, sub } }))} />
@@ -378,8 +385,12 @@ function MediaTab({ draft, update }: TabProps) {
       <Section title="המתחמים">
         {AUDIENCES.map((a) => <MediaField key={a} label={`כרטיס מתחם ${AUD_LABEL[a]}`} value={m.compound[a]} onChange={(v) => set((x) => ({ ...x, compound: { ...x.compound, [a]: v } }))} />)}
       </Section>
+      <Section title="סרט תדמית" hint="לרוחב מוצג במחשב, לאורך במובייל. נטען רק בלחיצה. וידאו: MP4 (H.264), עם תמונת פתיחה.">
+        <MediaField label="סרט לרוחב (מחשב)" value={m.film.desktop} onChange={(desktop) => set((x) => ({ ...x, film: { ...x.film, desktop } }))} />
+        <MediaField label="סרט לאורך (מובייל)" value={m.film.mobile} onChange={(mobile) => set((x) => ({ ...x, film: { ...x.film, mobile } }))} />
+      </Section>
       <Section title="אזורים נוספים">
-        <MediaField label="השיטה" value={m.method} onChange={(method) => set((x) => ({ ...x, method }))} />
+        {AUDIENCES.map((a) => <MediaField key={a} label={`השיטה – מתחם ${AUD_LABEL[a]}`} value={m.method[a]} onChange={(v) => set((x) => ({ ...x, method: { ...x.method, [a]: v } }))} />)}
         <MediaField label="מי אנחנו" value={m.about} onChange={(about) => set((x) => ({ ...x, about }))} />
         <MediaField label="אזור הסיום" value={m.finalCta} onChange={(finalCta) => set((x) => ({ ...x, finalCta }))} />
       </Section>

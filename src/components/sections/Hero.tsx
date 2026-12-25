@@ -49,7 +49,7 @@ export function Hero({ rating }: { rating: GoogleRating | null }) {
   return (
     <section className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10 md:right-auto md:w-[58%]">
-        <MediaSlot item={content.media.hero[audience]} priority label={`Hero – ${content.copy[audience].label}`} sizes="(max-width:768px) 100vw, 58vw" />
+        <MediaSlot item={content.media.hero[audience]} priority label={`Hero – ${content.copy[audience].label}`} sizes="(max-width:768px) 160vw, 58vw" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/15 md:bg-gradient-to-l md:from-ink md:via-ink/25 md:to-ink/10" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
       </div>
